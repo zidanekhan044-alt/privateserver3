@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en" class="notranslate" translate="no">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GenioXShipp</title>
+<title>Private Server 3</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Saira:wght@600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
   :root {
@@ -67,6 +68,7 @@
   .menu-dropdown a svg{flex-shrink:0;}
   .menu-dropdown a:hover{background:rgba(232,160,32,0.1);color:var(--accent);}
   .menu-dropdown hr{border:none;border-top:1px solid var(--border);margin:6px 0;}
+  .menu-download-notice{display:block;padding:9px 10px;border:1px solid rgba(245,185,66,.35);border-radius:8px;color:var(--accent2);font-size:.84rem;font-weight:700;line-height:1.5;}
 
   /* MAIN */
   main{max-width:1200px;margin:0 auto;padding:1.5rem 1rem 3rem;}
@@ -104,6 +106,85 @@
   .vip-card-main.silver .vip-perks li::before{color:#c7cede;}
   .vip-card-main.silver .btn-vip-main{background:#c7cede;color:#0a0c14;}
   .vip-card-main.silver .btn-vip-main:hover{background:#e0e5f0;}
+  .vip-card-main.download-card{cursor:default;}
+  .vip-card-main.download-card:hover{transform:none;box-shadow:none;}
+
+  /* ROYAL PASS */
+  #sec-vip>.section-title{color:#45d5ff;border-bottom-color:rgba(69,213,255,.34);text-shadow:0 0 18px rgba(23,185,255,.38);}
+  #sec-vip>.section-title::before{background:#45d5ff;box-shadow:0 0 12px rgba(23,185,255,.6);}
+  .royal-pass-card{max-width:1040px;margin:0 auto;position:relative;display:grid;grid-template-columns:minmax(180px,.78fr) minmax(0,1.5fr);align-items:center;gap:clamp(20px,4vw,54px);padding:clamp(24px,4vw,48px);overflow:hidden;border:2px solid #37cfff;border-radius:22px;background:linear-gradient(135deg,#3a404c 0%,#303642 52%,#3b414d 100%);box-shadow:0 0 0 3px rgba(73,190,255,.13),0 0 25px rgba(35,161,225,.28),0 14px 38px rgba(0,0,0,.22);cursor:pointer;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;outline:none;contain:layout paint;}
+  .royal-pass-card::before{content:'';position:absolute;z-index:2;inset:-50% auto -50% -40%;width:34%;transform:translate3d(0,0,0) rotate(22deg);background:linear-gradient(90deg,transparent 0%,rgba(164,236,255,.2) 30%,rgba(241,252,255,.72) 50%,rgba(167,232,255,.24) 70%,transparent 100%);animation:royalPassShine 3.1s ease-in-out infinite;will-change:transform,opacity;backface-visibility:hidden;pointer-events:none;}
+  .royal-pass-card:hover,.royal-pass-card:focus-visible{transform:translateY(-5px);border-color:#b5f3ff;box-shadow:0 0 0 4px rgba(73,205,255,.2),0 0 34px rgba(35,177,245,.38),0 18px 46px rgba(48,155,210,.24);}
+  .royal-pass-card.is-selected{border-color:#b5f3ff;background:linear-gradient(135deg,#384c5d 0%,#303d4d 52%,#3c4e60 100%);box-shadow:0 0 0 4px rgba(103,207,255,.2),0 0 34px rgba(35,177,245,.38),0 18px 48px rgba(48,155,210,.26);}
+  .royal-pass-mark{position:relative;z-index:1;min-height:300px;display:grid;place-items:center;align-content:center;gap:8px;border:1px solid rgba(178,207,230,.26);border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(27,179,255,.27),transparent 66%),linear-gradient(145deg,rgba(21,31,47,.38),rgba(110,125,147,.16));}
+  .royal-pass-phoenix{position:relative;display:block;width:min(100%,280px);aspect-ratio:1;isolation:isolate;contain:layout paint;}
+  .royal-pass-phoenix::before{content:'';position:absolute;z-index:0;inset:13% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(36,188,255,.22),rgba(13,93,255,.09) 48%,transparent 72%);filter:blur(16px);opacity:0;}
+  .royal-pass-phoenix.is-active::before{animation:royalPhoenixAura 3.8s ease-in-out infinite;}
+  .royal-pass-css-rig{position:absolute;inset:0;display:grid;place-items:center;}
+  .royal-pass-wingbeat{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translate3d(0,14px,0) scale(.86);backface-visibility:hidden;}
+  .royal-pass-frame{position:absolute;inset:0;background-image:url('public/image/RoyalPassPhoenixSprite.png');background-size:200% 200%;background-repeat:no-repeat;opacity:0;backface-visibility:hidden;}
+  .royal-pass-frame-1{background-position:0 0;opacity:1;}
+  .royal-pass-frame-2{background-position:100% 0;}
+  .royal-pass-frame-3{background-position:0 100%;}
+  .royal-pass-frame-4{background-position:100% 100%;}
+  .royal-pass-blue-flame{position:absolute;z-index:0;left:50%;bottom:13%;width:35%;height:29%;transform:translateX(-50%);clip-path:polygon(50% 100%,18% 63%,34% 45%,28% 27%,49% 0,61% 26%,82% 44%,72% 67%);background:radial-gradient(ellipse at 50% 64%,rgba(70,228,255,.64),rgba(20,114,255,.24) 45%,transparent 74%);filter:blur(8px);opacity:0;}
+  .royal-pass-phoenix.is-active .royal-pass-css-rig{animation:royalPhoenixFloat 2.4s ease-in-out infinite;}
+  .royal-pass-phoenix.is-active .royal-pass-wingbeat{animation:royalPhoenixAppear 1.05s cubic-bezier(.16,1,.3,1) .32s both;}
+  .royal-pass-phoenix.is-active .royal-pass-css-rig{will-change:transform;}
+  .royal-pass-phoenix.is-active .royal-pass-wingbeat{will-change:opacity,transform;}
+  .royal-pass-card.is-paused::before,.royal-pass-card.is-paused .royal-pass-phoenix *,.royal-pass-card.is-paused .royal-pass-phoenix::before{animation-play-state:paused!important;}
+  .royal-pass-phoenix.is-active .royal-pass-frame{animation-duration:1.35s;animation-timing-function:cubic-bezier(.42,0,.58,1);animation-delay:1.32s;animation-iteration-count:infinite;animation-fill-mode:both;}
+  .royal-pass-phoenix.is-active .royal-pass-frame-1{animation-name:royalPhoenixFrame1;}
+  .royal-pass-phoenix.is-active .royal-pass-frame-2{animation-name:royalPhoenixFrame2;}
+  .royal-pass-phoenix.is-active .royal-pass-frame-3{animation-name:royalPhoenixFrame3;}
+  .royal-pass-phoenix.is-active .royal-pass-frame-4{animation-name:royalPhoenixFrame4;}
+  .royal-pass-phoenix.is-active .royal-pass-blue-flame{animation:royalPhoenixFlame 2.7s ease-in-out infinite;}
+  .royal-pass-crown{width:1.15em;height:.86em;flex:none;display:inline-block;vertical-align:-.04em;color:#45d5ff;filter:drop-shadow(0 0 8px rgba(40,203,255,.62));}
+  .royal-pass-mark-caption{font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.2em;color:#b8eaff;text-transform:uppercase;}
+  .royal-pass-content{position:relative;z-index:1;min-width:0;}
+  .royal-pass-heading{margin:0;display:flex;align-items:center;gap:.22em;color:#45d5ff;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;line-height:1;letter-spacing:.015em;text-shadow:0 0 22px rgba(23,185,255,.46);}
+  .royal-pass-subheading{margin:8px 0 18px;color:#83e5ff;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;font-style:italic;}
+  .royal-pass-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px;list-style:none;margin:0;padding:0;}
+  .royal-pass-features li{display:flex;align-items:center;gap:9px;color:#ffe95b;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(.82rem,1.7vw,1.08rem);font-weight:800;font-style:italic;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.38);}
+  .royal-pass-gem{flex:0 0 14px;width:14px;height:14px;transform:rotate(45deg);border-radius:4px;background:linear-gradient(135deg,#ff9b35,#ff3b19);box-shadow:0 0 10px rgba(255,88,25,.35);}
+  .royal-pass-price{margin:24px 0 0;text-align:right;color:#f6f4f2;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;font-style:italic;}
+  .royal-pass-price strong{color:#24caff;font-size:1.35em;text-shadow:0 0 18px rgba(23,185,255,.42);}
+  .royal-pass-buy-wrap{max-width:1040px;margin:20px auto 0;display:flex;justify-content:center;}
+  .royal-pass-buy{min-width:230px;display:inline-flex;align-items:center;justify-content:center;padding:14px 34px;border:1px solid #73edff;border-radius:12px;background:linear-gradient(135deg,#09c9ff,#2467ff);color:#fff;text-decoration:none;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,34,100,.55);box-shadow:0 0 12px rgba(0,191,255,.58),0 0 30px rgba(37,99,235,.34),inset 0 1px 0 rgba(255,255,255,.38);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;animation:royalPassBuyGlow 2.4s ease-in-out infinite;}
+  .royal-pass-buy:hover,.royal-pass-buy:focus-visible{transform:translateY(-3px) scale(1.025);filter:brightness(1.14);box-shadow:0 0 18px rgba(0,204,255,.78),0 0 42px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.5);outline:2px solid rgba(150,239,255,.8);outline-offset:3px;}
+  .bloodmoon-offer{width:min(100%,1040px);margin:0 auto;display:grid;justify-items:center;gap:22px;}
+  .bloodmoon-art-frame{width:100%;overflow:hidden;border:3px solid #ff263e;border-radius:18px;background:#08080a;box-shadow:0 0 0 2px rgba(255,38,62,.24),0 0 28px rgba(255,27,52,.68),0 0 54px rgba(217,23,42,.36),0 14px 38px rgba(0,0,0,.28);}
+  .bloodmoon-preview-trigger{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;}
+  .bloodmoon-art{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;transition:filter .2s ease;}
+  .bloodmoon-preview-trigger:hover .bloodmoon-art,.bloodmoon-preview-trigger:focus-visible .bloodmoon-art{filter:brightness(1.08);}
+  .bloodmoon-name{margin:0;color:#e0002b;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;letter-spacing:.08em;text-align:center;text-shadow:0 0 8px rgba(255,15,43,.62),0 0 22px rgba(210,0,32,.48);}
+  .bloodmoon-description{width:min(100%,900px);margin:-8px auto 0;color:#d7d9e1;font-size:clamp(.94rem,1.5vw,1.08rem);line-height:1.8;text-align:center;}
+  .bloodmoon-video-section{width:100%;}
+  .bloodmoon-video-section .modal-section-title{color:#45d5ff;text-shadow:0 0 12px rgba(23,185,255,.42);}
+  .review-title{color:#45d5ff!important;text-shadow:0 0 12px rgba(23,185,255,.42);}
+  .set-search-empty{grid-column:1/-1;margin:22px 0;color:var(--muted);text-align:center;}
+  .bloodmoon-buy{min-width:230px;}
+  .bloodmoon-viewer[hidden]{display:none!important;}
+  .bloodmoon-viewer{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;padding:clamp(10px,3vw,32px);background:rgba(2,4,10,.88);backdrop-filter:blur(10px);}
+  .bloodmoon-viewer-panel{width:min(100%,1440px);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:clamp(12px,2vw,22px);border:1px solid rgba(255,95,110,.55);border-radius:18px;background:linear-gradient(145deg,#171923,#08090e 74%);box-shadow:0 0 35px rgba(225,32,48,.24),0 25px 80px rgba(0,0,0,.65);}
+  .bloodmoon-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .bloodmoon-viewer-title{margin:0;color:#fff;font-size:1.1rem;font-weight:800;letter-spacing:.08em;}
+  .bloodmoon-viewer-close{min-width:42px;min-height:42px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;}
+  .bloodmoon-viewer-close:hover{background:rgba(255,255,255,.17);}
+  .bloodmoon-viewer-stage{min-height:0;max-height:calc(100dvh - 190px);overflow:auto;display:grid;place-items:center;border-radius:12px;background:#05060a;touch-action:pan-x pan-y;overscroll-behavior:contain;}
+  .bloodmoon-viewer-image{display:block;width:100%;height:auto;max-height:calc(100dvh - 130px);padding:3px;border:3px solid #ff263e;border-radius:10px;background:#05060a;box-shadow:0 0 0 2px rgba(255,38,62,.24),0 0 28px rgba(255,27,52,.68),0 0 54px rgba(217,23,42,.36);object-fit:contain;transform:scale(1);transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;cursor:zoom-in;}
+  @keyframes royalPassShine{0%,14%{opacity:0;transform:translate3d(0,0,0) rotate(22deg)}18%{opacity:1}47%{opacity:1;transform:translate3d(470%,0,0) rotate(22deg)}55%,100%{opacity:0;transform:translate3d(470%,0,0) rotate(22deg)}}
+  @keyframes royalPhoenixAppear{0%{opacity:0;transform:translateY(18px) scale(.84)}66%{opacity:1;transform:translateY(-4px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes royalPhoenixFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+  @keyframes royalPhoenixFrame1{0%,14%,100%{opacity:1}20%,85%{opacity:0}92%{opacity:1}}
+  @keyframes royalPhoenixFrame2{0%,14%,100%{opacity:0}20%,38%{opacity:1}44%{opacity:0}}
+  @keyframes royalPhoenixFrame3{0%,38%,100%{opacity:0}44%,62%{opacity:1}68%{opacity:0}}
+  @keyframes royalPhoenixFrame4{0%,62%,100%{opacity:0}68%,86%{opacity:1}92%{opacity:0}}
+  @keyframes royalPhoenixAura{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.62;transform:scale(1.04)}}
+  @keyframes royalPhoenixFlame{0%,100%{opacity:.18;transform:translateX(-50%) scale(.88,.84)}50%{opacity:.42;transform:translateX(-50%) scale(1.04,1.1)}}
+  @keyframes royalPassBuyGlow{0%,100%{box-shadow:0 0 12px rgba(0,191,255,.48),0 0 25px rgba(37,99,235,.26),inset 0 1px 0 rgba(255,255,255,.34)}50%{box-shadow:0 0 19px rgba(0,210,255,.78),0 0 38px rgba(37,99,235,.44),inset 0 1px 0 rgba(255,255,255,.42)}}
+  @media(max-width:680px){.royal-pass-card{grid-template-columns:1fr;gap:18px;padding:22px 18px}.royal-pass-mark{min-height:300px}.royal-pass-phoenix{width:min(100%,240px)}.royal-pass-heading{justify-content:center}.royal-pass-subheading{text-align:center;margin:5px 0 14px}.royal-pass-features{grid-template-columns:1fr;gap:8px}.royal-pass-price{margin-top:18px}.royal-pass-buy{width:100%;max-width:360px}.bloodmoon-offer{gap:16px}.bloodmoon-art-frame{border-radius:12px}.bloodmoon-buy{width:100%;max-width:360px}.bloodmoon-viewer{padding:8px}.bloodmoon-viewer-panel{gap:8px;padding:10px;border-radius:14px}.bloodmoon-viewer-stage{max-height:calc(100dvh - 100px)}.bloodmoon-viewer-image{max-height:calc(100dvh - 120px)}}
+  @media(prefers-reduced-motion:reduce){.royal-pass-card::before,.royal-pass-buy,.royal-pass-css-rig,.royal-pass-wingbeat,.royal-pass-frame,.royal-pass-blue-flame,.royal-pass-phoenix::before{animation:none}.royal-pass-wingbeat{opacity:1;transform:none}.royal-pass-frame-1{opacity:1}.royal-pass-frame-2,.royal-pass-frame-3,.royal-pass-frame-4{opacity:0}.royal-pass-card,.royal-pass-buy{transition:none}}
 
   /* WEAPON GRID */
   .items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
@@ -138,6 +219,7 @@
   .item-real-img{width:90%;height:90%;object-fit:contain;z-index:2;}
   .item-body{padding:14px 16px 16px;}
   .item-name{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .item-name-long{color:#fff;font-size:1rem;line-height:1.22;white-space:normal;overflow:visible;text-overflow:clip;min-height:2.44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
   .item-sub{font-size:.75rem;color:var(--muted);margin-bottom:10px;}
   .item-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .item-price{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent);}
@@ -282,6 +364,7 @@
     border-radius: 12px;border: 1px solid rgba(232,160,32,0.2);margin-bottom: 16px;background: #000;
   }
   .video-container iframe{position: absolute;top: 0;left: 0;width: 100%;height: 100%;border: 0;object-fit: cover;}
+  .video-container video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000;}
   .modal-section-title {font-family: 'Be Vietnam Pro', sans-serif;font-weight: 600;font-size: 0.88rem;color: var(--accent);text-transform: uppercase;letter-spacing: 1px;margin: 14px 0 6px;}
 
   /* LIGHTBOX CHỮ NHẬT CYBERPUNK */
@@ -379,7 +462,6 @@
     .header-right{gap:5px;}
     .header-right a{padding:0;border-radius:50%;width:46px;height:46px;justify-content:center;flex-shrink:0;}
     .header-right a svg{width:24px;height:24px;flex-shrink:0;}
-    .header-right a[href*="facebook"]{background:#4267B2 !important;border-color:#4267B2 !important;}
     .header-right a[href*="t.me"]{background:#0088cc !important;border-color:#0088cc !important;}
     .header-right a[href*="m.me"]{background:#4267B2 !important;border-color:#4267B2 !important;}
     .header-right a svg path{fill:#fff !important;}
@@ -409,7 +491,7 @@
     #sec-vip .vip-perks{grid-template-columns:1fr;gap:5px;margin-bottom:14px;}
     #sec-vip .vip-perks li{font-size:.76rem;line-height:1.35;}
     #sec-vip .btn-vip-main{padding:10px;font-size:.85rem;letter-spacing:1.2px;}
-    /* Giáp & Mũ: card gọn hơn trên điện thoại */
+    /* Armor & Helmet: card gọn hơn trên điện thoại */
     #sec-armor .set-grid{gap:10px;}
     #sec-armor .set-card:hover{transform:none;}
     #sec-armor .set-preview{height:100px;}
@@ -436,269 +518,102 @@
 </head>
 <body>
 
-<div class="announce-overlay" id="announceOverlay">
-  <div class="announce-box">
-    <span class="announce-icon">📢</span>
-    <div class="announce-title">Thông Báo</div>
-    <div class="announce-body">
-      Chào mừng bạn đến với GenioXShipp! Một vài lưu ý trước khi mua hàng:
-      <ul>
-        <li><span style="color:var(--red);font-weight:700;">Lưu ý: Cách lưu <strong style="font-weight:800;">key đăng nhập</strong> có trong youtube nếu bạn chưa biết!</span></li>
-        <li>Liên Hệ Fb hoặc Telegram để được hỗ trợ</li>
-        <li>Đơn sẽ chậm nhưng chắc chắn sẽ có , Nếu có lỗi gì thì liên hệ để được hỗ trợ</li>
-        <li>Cảm ơn bạn đã tin tưởng và ủng hộ chúng tôi!</li>
-      </ul>
-    </div>
-    <button class="announce-btn" onclick="closeAnnounce()">Đã Hiểu</button>
-  </div>
-</div>
 
 <header>
   <div class="header-inner">
-   <div class="logo">GenioX<span>Shipp</span></div>
+   <div class="logo">Private Server 3</div>
     <nav>
-      <a href="javascript:void(0)" class="active" data-tab="trangchu">Trang Chủ</a>
+      <a href="javascript:void(0)" class="active" data-tab="trangchu">Home</a>
       <a href="javascript:void(0)" data-tab="vip">VIP</a>
-      <a href="javascript:void(0)" data-tab="weapon">Vũ Khí</a>
-      <a href="javascript:void(0)" data-tab="armor">Giáp &amp; Mũ</a>
-      <a href="javascript:void(0)" data-tab="set">Set</a>
-      <a href="javascript:void(0)" data-tab="khac">Khác</a>
+      <a href="javascript:void(0)" data-tab="weapon">Weapons</a>
+      <a href="javascript:void(0)" data-tab="set">Sets</a>
     </nav>
     <button class="menu-toggle" onclick="toggleMenu(event)" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </div>
   <div class="menu-dropdown" id="menuDropdown">
-    <div class="menu-section-title">Chuyên Mục</div>
-    <a href="javascript:void(0)" onclick="switchTab('trangchu');closeMenu();">Trang Chủ</a>
+    <div class="menu-section-title">Categories</div>
+    <a href="javascript:void(0)" onclick="switchTab('trangchu');closeMenu();">Home</a>
     <a href="javascript:void(0)" onclick="switchTab('vip');closeMenu();">VIP</a>
-    <a href="javascript:void(0)" onclick="switchTab('weapon');closeMenu();">Vũ Khí</a>
-    <a href="javascript:void(0)" onclick="switchTab('armor');closeMenu();">Giáp &amp; Mũ</a>
-    <a href="javascript:void(0)" onclick="switchTab('set');closeMenu();">Set</a>
-    <a href="javascript:void(0)" onclick="switchTab('khac');closeMenu();">Khác</a>
+    <a href="javascript:void(0)" onclick="switchTab('weapon');closeMenu();">Weapons</a>
+    <a href="javascript:void(0)" onclick="switchTab('set');closeMenu();">Sets</a>
     <hr>
-    <a href="https://sf2privateserver.com" target="_blank" id="downloadGameHeroLink">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Tải Game</span>
-    </a>
-    <hr>
-    <div class="menu-section-title">Liên Hệ</div>
-    <a href="https://www.facebook.com/GenioX007" target="_blank">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5b8def"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-      <span>Facebook</span>
-    </a>
-    <a href="https://www.facebook.com/share/g/1H8c1JxHL3/" target="_blank">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5b8def"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-      <span>Group Facebook</span>
-    </a>
-    <a href="https://t.me/GenioX007" target="_blank">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#29b6f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.48.7-.96.44l-2.64-1.96-1.28 1.24c-.14.14-.26.26-.52.26l.18-2.68 4.76-4.3c.2-.18-.04-.28-.32-.1L7.6 14.96l-2.6-.82c-.56-.18-.58-.56.12-.82l10.16-3.92c.48-.16.9.12.76.8z"/></svg>
-      <span>Telegram</span>
-    </a>
-    <a href="https://t.me/+aCTU8O2kDixmYTRl" target="_blank">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#29b6f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.48.7-.96.44l-2.64-1.96-1.28 1.24c-.14.14-.26.26-.52.26l.18-2.68 4.76-4.3c.2-.18-.04-.28-.32-.1L7.6 14.96l-2.6-.82c-.56-.18-.58-.56.12-.82l10.16-3.92c.48-.16.9.12.76.8z"/></svg>
-      <span>Group Telegram</span>
-    </a>
-    <a href="https://m.me/cm/yGiUlp8zqoRHAMWS/?send_source=cm%3Acopy_invite_link" target="_blank">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5b8def"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.16.61 4.18 1.67 5.9L2.99 22l4.24-1.35A9.97 9.97 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 13.5l-2.55-2.72-4.98 2.72L10.98 9l2.62 2.72L18.5 9 13 15.5z"/></svg>
-      <span>Messenger Group</span>
-    </a>
-    <a href="https://youtube.com/@dmanhhgeniox7sf2?si=PJHdJ4beMA_BI8QN" target="_blank" id="youtubeMenuLink">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#ff3b3b"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.49 20.5 12 20.5 12 20.5s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4L15.8 12z"/></svg>
-      <span>YouTube</span>
-    </a>
   </div>
   <div class="mobile-nav" id="mobileNav">
-    <a href="javascript:void(0)" class="active" data-tab="trangchu"> Trang Chủ</a>
+    <a href="javascript:void(0)" class="active" data-tab="trangchu"> Home</a>
     <a href="javascript:void(0)" data-tab="vip">VIP</a>
-    <a href="javascript:void(0)" data-tab="weapon">Vũ Khí</a>
-    <a href="javascript:void(0)" data-tab="armor"> Giáp &amp; Mũ</a>
-    <a href="javascript:void(0)" data-tab="set">Set</a>
-    <a href="javascript:void(0)" data-tab="khac">Khác</a>
+    <a href="javascript:void(0)" data-tab="weapon">Weapons</a>
+    <a href="javascript:void(0)" data-tab="set">Sets</a>
   </div>
 </header>
 
 <div class="hero" id="heroBox">
-  <h1>PRIVATE SERVER 2</h1>
-  <p></p>
-  <div class="hero-tags" id="heroTags">
-    <a href="https://sf2privateserver.com" target="_blank" class="contact-pill p-gold" id="downloadGameHeroLink">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Tải Game
-    </a>
-    <a href="https://www.facebook.com/GenioX007" target="_blank" class="contact-pill" style="border-color:rgba(91,141,239,0.4);">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#5b8def"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-      Facebook
-    </a>
-    <a href="https://www.facebook.com/share/g/1H8c1JxHL3/" target="_blank" class="contact-pill" style="border-color:rgba(91,141,239,0.4);">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#5b8def"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-      Group Facebook
-    </a>
-    <a href="https://t.me/GenioX007" target="_blank" class="contact-pill p-blue">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#29b6f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.48.7-.96.44l-2.64-1.96-1.28 1.24c-.14.14-.26.26-.52.26l.18-2.68 4.76-4.3c.2-.18-.04-.28-.32-.1L7.6 14.96l-2.6-.82c-.56-.18-.58-.56.12-.82l10.16-3.92c.48-.16.9.12.76.8z"/></svg>
-      Telegram
-    </a>
-    <a href="https://t.me/+aCTU8O2kDixmYTRl" target="_blank" class="contact-pill p-blue">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#29b6f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.48.7-.96.44l-2.64-1.96-1.28 1.24c-.14.14-.26.26-.52.26l.18-2.68 4.76-4.3c.2-.18-.04-.28-.32-.1L7.6 14.96l-2.6-.82c-.56-.18-.58-.56.12-.82l10.16-3.92c.48-.16.9.12.76.8z"/></svg>
-      Group Telegram
-    </a>
-    <a href="https://youtube.com/@dmanhhgeniox7sf2?si=PJHdJ4beMA_BI8QN" target="_blank" class="contact-pill p-red" id="youtubeHeroLink">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#ff3b3b"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.49 20.5 12 20.5 12 20.5s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4L15.8 12z"/></svg>
-      YouTube
-    </a>
-    <a href="https://m.me/cm/yGiUlp8zqoRHAMWS/?send_source=cm%3Acopy_invite_link" target="_blank" class="contact-pill" style="border-color:rgba(0,132,255,0.4);">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#0084ff"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.16.61 4.18 1.67 5.9L2.99 22l4.24-1.35A9.97 9.97 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 13.5l-2.55-2.72-4.98 2.72L10.98 9l2.62 2.72L18.5 9 13 15.5z"/></svg>
-      Messenger Group
-    </a>
-  </div>
+  <h1>PRIVATE SERVER 3</h1>
 </div>
 
 <main>
   <section class="section active" id="sec-trangchu">
-    <div class="section-title"> Trang Chủ</div>
+    <div class="section-title">Home</div>
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem;">
-      Chào mừng đến với <strong style="color:var(--accent)"><span style="color:#d8b4fe">GenioXShipp</span></strong> — nơi cung cấp VIP, vũ khí, giáp và set đồ độc quyền cho Shadow Fight 2 Private Server 2. Chọn danh mục bên dưới để bắt đầu mua sắm!
+      Welcome to <strong style="color:var(--accent)"><span style="color:#d8b4fe">Private Server 3</span></strong> — your source for exclusive VIP perks, weapons, armor, and gear sets for Shadow Fight 2 Private Server 3.
     </p>
     <div class="vip-single">
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://sf2privateserver.com','_blank')">
+      <div class="vip-card-main silver download-card" style="text-align:center;">
         <div class="vip-glow"></div>
         <span class="icon-badge" style="background:linear-gradient(135deg,#f5b942,#e8940c);box-shadow:0 8px 20px rgba(232,148,12,0.4);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#241800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;">TẢI GAME</div>
-        <div class="vip-tagline">Tải Shadow Fight 2 Private Server 2</div>
-        <button class="btn-vip-main" onclick="event.stopPropagation();window.open('https://sf2privateserver.com','_blank')">⬇ Tải Game</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://www.facebook.com/GenioX007','_blank')">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#7ba7f5,#3b5fc7);box-shadow:0 8px 20px rgba(91,141,239,0.4);"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#5b8def;text-shadow:0 0 30px rgba(91,141,239,0.35);">FACEBOOK</div>
-        <div class="vip-tagline">Theo dõi trang Facebook</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://www.facebook.com/GenioX007','_blank')">✦ Xem Ngay</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://www.facebook.com/share/g/1H8c1JxHL3/','_blank')">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#7ba7f5,#3b5fc7);box-shadow:0 8px 20px rgba(91,141,239,0.4);"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#5b8def;text-shadow:0 0 30px rgba(91,141,239,0.35);">GROUP FACEBOOK</div>
-        <div class="vip-tagline">Tham gia nhóm Facebook</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://www.facebook.com/share/g/1H8c1JxHL3/','_blank')">✦ Xem Ngay</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://t.me/GenioX007','_blank')">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#4cc2ff,#0d8ecf);box-shadow:0 8px 20px rgba(41,182,246,0.4);"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.6c-.3-.2-.7-.3-1.2-.1L2.4 10.9c-.6.2-.9.6-.9 1s.3.8.9 1l4.6 1.5 1.8 5.5c.1.4.5.7.9.7.3 0 .5-.1.7-.3l2.5-2.4 4.5 3.3c.2.2.5.3.8.3.2 0 .4-.1.6-.2.3-.2.5-.5.6-.9l3.2-15c.1-.5-.1-.9-.4-1.1z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#29b6f6;text-shadow:0 0 30px rgba(41,182,246,0.35);">TELEGRAM</div>
-        <div class="vip-tagline">Liên hệ, hỗ trợ qua Telegram</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://t.me/GenioX007','_blank')">✦ Xem Ngay</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://t.me/+aCTU8O2kDixmYTRl','_blank')">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#4cc2ff,#0d8ecf);box-shadow:0 8px 20px rgba(41,182,246,0.4);"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.6c-.3-.2-.7-.3-1.2-.1L2.4 10.9c-.6.2-.9.6-.9 1s.3.8.9 1l4.6 1.5 1.8 5.5c.1.4.5.7.9.7.3 0 .5-.1.7-.3l2.5-2.4 4.5 3.3c.2.2.5.3.8.3.2 0 .4-.1.6-.2.3-.2.5-.5.6-.9l3.2-15c.1-.5-.1-.9-.4-1.1z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#29b6f6;text-shadow:0 0 30px rgba(41,182,246,0.35);">GROUP TELEGRAM</div>
-        <div class="vip-tagline">Tham gia nhóm Telegram</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://t.me/+aCTU8O2kDixmYTRl','_blank')">✦ Xem Ngay</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://youtube.com/@dmanhhgeniox7sf2?si=PJHdJ4beMA_BI8QN','_blank')" id="youtubeHomeLink">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#ff6b6b,#c81c1c);box-shadow:0 8px 20px rgba(255,60,60,0.4);"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.49 20.5 12 20.5 12 20.5s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4L15.8 12z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#ff5252;text-shadow:0 0 30px rgba(255,60,60,0.35);">YOUTUBE</div>
-        <div class="vip-tagline">Xem video hướng dẫn, review</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://youtube.com/@dmanhhgeniox7sf2?si=PJHdJ4beMA_BI8QN','_blank')">✦ Xem Ngay</button>
-      </div>
-      <div class="vip-card-main silver" style="text-align:center;" onclick="window.open('https://m.me/cm/yGiUlp8zqoRHAMWS/?send_source=cm%3Acopy_invite_link','_blank')">
-        <div class="vip-glow"></div>
-        <span class="icon-badge" style="background:linear-gradient(135deg,#4d9fff,#0064e0);box-shadow:0 8px 20px rgba(0,100,224,0.4);"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.36 2 11.7c0 3.05 1.44 5.77 3.7 7.55V23l3.38-1.86c.9.25 1.87.38 2.92.38 5.52 0 10-4.36 10-9.7C22 6.36 17.52 2 12 2zm1.06 13.06L10.5 12.4l-4.9 2.7 5.4-5.73 2.63 2.66 4.83-2.66-5.4 5.7z"/></svg></span>
-        <div class="vip-tier-label" style="font-size:1.5rem;color:#4d9fff;text-shadow:0 0 30px rgba(0,100,224,0.35);">Messenger Group</div>
-        <div class="vip-tagline">Tham gia nhóm Messenger</div>
-        <button class="btn-vip-main" style="background:#c7cede;color:#0a0c14;" onclick="event.stopPropagation();window.open('https://m.me/cm/yGiUlp8zqoRHAMWS/?send_source=cm%3Acopy_invite_link','_blank')">✦ Xem Ngay</button>
+        <div class="vip-tier-label" style="font-size:1.5rem;">DOWNLOAD GAME</div>
+        <div class="vip-tagline">Download Shadow Fight 2 Private Server 3</div>
+        <button class="btn-vip-main" type="button" onclick="window.open('release.html','_blank','noopener')">⬇ Download APK</button>
       </div>
     </div>
   </section>
-
   <section class="section" id="sec-vip">
-    <div class="section-title">⚜️VIP</div>
-    <div class="vip-single">
-      <div class="vip-card-main" onclick="openVipModal('gold')">
-        <div class="vip-glow"></div>
-        <span class="vip-crown">⚜️</span>
-        <div class="vip-tier-label">S-VIP SUBSCRIPTION</div>
-        <div class="vip-tagline">Gói đầy đủ đặc quyền</div>
-        <div class="vip-price-row">
-          <span class="vip-big-price">10$</span>
-          <span class="vip-period">/ 30 Day </span>
+    <div class="section-title"><svg class="royal-pass-crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 7 10 12 16 3l6 9 7-5-2 13H5L3 7Z" fill="currentColor" stroke="#baf4ff" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 17h22" stroke="#e7fbff" stroke-width="1.4"/><circle cx="16" cy="5" r="1.5" fill="#fff"/></svg><span>Royal Pass</span></div>
+    <div class="royal-pass-card is-selected" role="checkbox" aria-checked="true" aria-label="Select Royal Pass" tabindex="0" onclick="toggleRoyalPass(this)" onkeydown="handleRoyalPassKey(event,this)">
+      <div class="royal-pass-mark" aria-hidden="true">
+        <div class="royal-pass-phoenix is-active" id="royalPassPhoenix" role="img" aria-label="Animated blue phoenix">
+          <div class="royal-pass-css-rig"><span class="royal-pass-blue-flame" aria-hidden="true"></span><div class="royal-pass-wingbeat" aria-hidden="true"><span class="royal-pass-frame royal-pass-frame-1"></span><span class="royal-pass-frame royal-pass-frame-2"></span><span class="royal-pass-frame royal-pass-frame-3"></span><span class="royal-pass-frame royal-pass-frame-4"></span></div></div>
         </div>
-        <hr class="vip-divider">
-        <ul class="vip-perks">
-          <li>Mỗi Tháng có thể  Battlepass (New Sets!)</li>
-          <li>Vũ khí mới hàng tháng</li>
-          <li>Chia sẻ ID với bạn bè</li>
-          <li>Nhận gấp 3 phần thưởng và kim cương</li>
-          <li>Các trận đột kích và boss bang hội độc quyền cho VIP</li>
-          <li>Nhiệm vụ hàng ngày</li>
-          <li>Thu thập mảnh vỡ (mở khóa rương để nhận trang phục)</li>
-          <li>Hộp bí mật cao cấp (vật phẩm độc quyền)</li>
-          <li>Giao diện và khu vực được nâng cấp</li>
-          <li>Bộ đếm sát thương theo thời gian thực</li>
-        </ul>
-        <button class="btn-vip-main" onclick="event.stopPropagation();openVipModal('gold')">✦ ĐĂNG KÝ VIP NGAY</button>
+        <span class="royal-pass-mark-caption">Royal Edition</span>
       </div>
-      <div class="vip-card-main silver" onclick="openVipModal('silver')">
-        <div class="vip-glow"></div>
-        <span class="vip-crown">💎</span>
-        <div class="vip-tier-label">VIP SUBSCRIPTION</div>
-        <div class="vip-tagline">Gói giá rẻ, nhập môn</div>
-        <div class="vip-price-row">
-          <span class="vip-big-price">5$</span>
-          <span class="vip-period">/ 30 Day </span>
-        </div>
-        <hr class="vip-divider">
-        <ul class="vip-perks">
-          <li>Vũ khí mới hàng tháng</li>
-          <li>Nhận gấp 3 phần thưởng và kim cương</li>
-          <li>Các trận đột kích và boss bang hội độc quyền cho VIP</li>
-          <li>Nhiệm vụ hàng ngày</li>
-          <li>Bộ đếm sát thương theo thời gian thực</li>
+      <div class="royal-pass-content">
+        <h2 class="royal-pass-heading"><svg class="royal-pass-crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 7 10 12 16 3l6 9 7-5-2 13H5L3 7Z" fill="currentColor" stroke="#baf4ff" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 17h22" stroke="#e7fbff" stroke-width="1.4"/><circle cx="16" cy="5" r="1.5" fill="#fff"/></svg><span>Royal Pass</span></h2>
+        <div class="royal-pass-subheading">Features</div>
+        <ul class="royal-pass-features">
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Live Damage Counter</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Free Gems</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Buffed Tonfas</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Buffed Sets</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Daily Promo Codes</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Daily Rewards</li>
+          <li><span class="royal-pass-gem" aria-hidden="true"></span>Color Name</li>
         </ul>
-        <button class="btn-vip-main" onclick="event.stopPropagation();openVipModal('silver')">✦ ĐĂNG KÝ NGAY</button>
+        <p class="royal-pass-price">Price <strong>10$</strong> / month</p>
       </div>
+    </div>
+    <div class="royal-pass-buy-wrap">
+      <a class="royal-pass-buy" href="https://t.me/Sql_so" target="_blank" rel="noopener noreferrer">Buy Now</a>
     </div>
   </section>
 
   <section class="section" id="sec-weapon">
-    <div class="section-title">Danh Sách Vũ Khí </div>
+    <div class="section-title">Weapons </div>
     <div class="filter-bar">
-      <input type="text" class="search-input" placeholder="Tìm vũ khí..." id="searchInput" oninput="filterWeapons()">
+      <input type="text" class="search-input" placeholder="Search weapons..." id="searchInput" oninput="filterWeapons()">
     </div>
     <div class="items-grid" id="weaponGrid"></div>
   </section>
 
-  <section class="section" id="sec-armor">
-    <div class="section-title">Giáp &amp; Mũ</div>
-    <div class="filter-bar">
-      <input type="text" class="search-input" placeholder="Tìm giáp, mũ..." id="armorSearchInput" oninput="filterArmors()">
-    </div>
-    <div class="set-grid" id="armorGrid"></div>
-
-    <div class="section-title" style="margin-top:2rem;"> Mảnh Lẻ</div>
-    <div class="items-grid" id="armorPieceGrid"></div>
-  </section>
-
   <section class="section" id="sec-set">
-    <div class="section-title"> Danh Sách Set </div>
+    <div class="section-title"> Bloodmoon Set </div>
     <div class="filter-bar">
-      <input type="text" class="search-input" placeholder="Tìm set..." id="setSearchInput" oninput="filterSets()">
+      <input type="text" class="search-input" placeholder="Search sets..." id="setSearchInput" oninput="filterSets()">
     </div>
     <div class="set-grid" id="setGrid"></div>
   </section>
 
-  <section class="section" id="sec-khac">
-    <div class="section-title"> Vật Phẩm Khác </div>
-    <div class="set-grid" id="khacGrid"></div>
-  </section>
 </main>
-
-<footer>
-  <div>@<span> Private Server2;</span> ·Mọi món đồ sẽ được gửi nếu gửi sai hoặc có vấn đề Liên Hệ để được hỗ trợ · Hỗ trợ 13h - 24h</div>
-  <div>Website chỉ để tham khảo không có mục đích thương mại!</div>
-  </div>
-</footer>
 
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalIfOutside(event)">
   <div class="modal" id="modal">
@@ -707,20 +622,14 @@
   </div>
 </div>
 
-<div class="contact-overlay" id="contactOverlay" onclick="closeContactIfOutside(event)">
-  <div class="contact-box">
-    <button class="lightbox-close" onclick="closeContactChoice()">✕</button>
-    <div class="contact-title">Liên Hệ Đặt Mua</div>
-    <div class="contact-sub">Chọn kênh bạn muốn nhắn tin</div>
-    <div class="contact-options">
-      <a href="#" target="_blank" class="contact-btn contact-fb" id="contactFbLink">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-        <span>Nhắn qua Facebook</span>
-      </a>
-      <a href="#" target="_blank" class="contact-btn contact-tele" id="contactTeleLink">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.48.7-.96.44l-2.64-1.96-1.28 1.24c-.14.14-.26.26-.52.26l.18-2.68 4.76-4.3c.2-.18-.04-.28-.32-.1L7.6 14.96l-2.6-.82c-.56-.18-.58-.56.12-.82l10.16-3.92c.48-.16.9.12.76.8z"/></svg>
-        <span>Nhắn qua Telegram</span>
-      </a>
+<div class="bloodmoon-viewer" id="bloodmoonViewer" role="dialog" aria-modal="true" aria-labelledby="bloodmoonViewerTitle" hidden onclick="if(event.target===this) closeBloodmoonViewer()">
+  <div class="bloodmoon-viewer-panel">
+    <div class="bloodmoon-viewer-head">
+      <h2 class="bloodmoon-viewer-title" id="bloodmoonViewerTitle">Bloodmoon Set</h2>
+      <button class="bloodmoon-viewer-close" type="button" aria-label="Close image viewer" onclick="closeBloodmoonViewer()">✕</button>
+    </div>
+    <div class="bloodmoon-viewer-stage" id="bloodmoonViewerStage">
+      <img class="bloodmoon-viewer-image" id="bloodmoonViewerImage" src="public/image/set/Bloodmoon.png" alt="Bloodmoon set, click to zoom" role="button" tabindex="0" onclick="toggleBloodmoonZoom()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBloodmoonZoom()}" draggable="false">
     </div>
   </div>
 </div>
@@ -729,293 +638,47 @@
   <div class="lightbox-container">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
     <div class="lightbox-img-box">
-      <img id="lightboxImg" src="" alt="Mảnh vật phẩm">
+      <img id="lightboxImg" src="" alt="Item piece">
     </div>
-    <div class="lightbox-title" id="lightboxTitle">Tên Mảnh</div>
-    <div class="lightbox-type" id="lightboxType">Loại Vật Phẩm</div>
+    <div class="lightbox-title" id="lightboxTitle">Piece Name</div>
+    <div class="lightbox-type" id="lightboxType">Item Type</div>
   </div>
 </div>
 
 <script>
-const TELEGRAM_URL = "https://t.me/GenioX007"; 
-const FACEBOOK_URL = "https://www.facebook.com/GenioX007";
 
 // MẢNG VŨ KHÍ 
 // theme: 'theme-purple',theme-purple → Epic Amethyst (tím)
 // theme: 'theme-gold', theme-gold → Legendary Gold (vàng)
 // theme: 'theme-red', theme-red → Mythic Crimson (đỏ)
 const weapons = [
-
-  { 
-    name:'Eye Of The Crimson Dawn', 
-    type:'Guandao', 
-    price:'7,5$', featured: true, hot: true,
+  {
+    name: 'Eye Of The Crimson Dawn',
+    type: 'Guandao',
+    price: '10$', featured: true, hot: true,
     theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Eye Of The Crimson Dawn/Eye Of The Crimson Dawn.webp', 
-    desc:'Vũ khí này có khả năng đặc biệt như bất khả xâm nhập và gây choáng, gây ra rất nhiều sát thương trong các cuộc đột kích',
-    video:'public/image/mucvukhi/Eye Of The Crimson Dawn/Skill EyeOfTheCrimson Dawn.mp4' 
+    image: 'public/image/mucvukhi/Eye Of The Crimson Dawn/Eye Of The Crimson Dawn.webp',
+    desc: 'This weapon can make you invulnerable and stun enemies, dealing massive damage in raids.',
+    video: 'public/image/mucvukhi/Eye Of The Crimson Dawn/Skill EyeOfTheCrimson Dawn.mp4'
   },
-  { 
-    name:'Incisive Scarlet', 
-    type:'Tonfa', 
-    price:'7,5$', featured: true, hot: true,
+  {
+    name: 'Void Pearl',
+    type: 'Composite Glaive',
+    price: '5$', featured: true, hot: true,
     theme: 'theme-gold',
-    image: 'public/image/mucvukhi/IncisiveScarlet/IncisiveScarlet.webp', 
-    desc:'Incisive Scarlet là một vũ khí cận chiến mạnh mẽ, được thiết kế để gây sát thương lớn và có khả năng tấn công nhanh chóng. Khi sử dụng, nó có thể tạo ra các đòn đánh đặc biệt và tăng cường khả năng chiến đấu của người sở hữu.',
-    video:'public/image/mucvukhi/IncisiveScarlet/cachsudungtonfa.mp4' 
+    image: 'public/image/mucvukhi/VoidPearl/Void Pearl.png',
+    desc: 'Void Pearl is a mysterious weapon with seemingly limitless power. It can unleash special strikes and improve its owners combat ability.',
+    video: 'public/image/mucvukhi/VoidPearl/videovoidpearl.mp4'
   },
-  { 
-    name:'Void Pearl', 
-    type:'Composite Glaive', 
-    price:'7,5$', featured: true, hot: true,
-    theme: 'theme-gold',
-    image: 'public/image/mucvukhi/VoidPearl/Void Pearl.png', 
-    desc:'Void Pearl là một vũ khí huyền bí với sức mạnh vô tận. Khi sử dụng, nó có thể tạo ra các đòn đánh đặc biệt và tăng cường khả năng chiến đấu của người sở hữu.',
-    video:'public/image/mucvukhi/VoidPearl/videovoidpearl.mp4' 
-  },
-  { 
-    name:'Burning Promises', 
-    type:'Katana', 
-    price:'10$', featured: true, hot: true,
+  {
+    name: 'Burning Promises',
+    type: 'Katana',
+    price: '5$', featured: true, hot: true,
     theme: 'theme-red',
-    image: 'public/image/mucvukhi/BurningPromises/BurningPromises.png', 
-    desc:'Thanh katana với sức mạnh lửa cháy không ngớt. Khi sử dụng, nó có thể tạo ra các đòn đánh đặc biệt và tăng cường khả năng chiến đấu của người sở hữu.',
-    video:'public/image/mucvukhi/BurningPromises/AbilityKatana.mp4' 
-  },
-  { 
-    name:'God Eater', 
-    type:'Glaive', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/God Eater.png', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Ashes of Generation', 
-    type:'Katana', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Ashes of Generation.png', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Dance of Static', 
-    type:'Nunchaku', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Dance of Static.png', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Imhotep Axes', 
-    type:'Axes', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Imhotep Axes.webp', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Lilys Heart', 
-    type:'Katana', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Lilys Heart.png', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Iris Warblade', 
-    type:'Axes', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Iris Warblade.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Sparks Of Prometheus', 
-    type:'Pneumo Fists', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Sparks Of Prometheus.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Bear Paws', 
-    type:'Knuckles', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Bear Paws.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Dragon Knuckles', 
-    type:'Knuckles', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Dragon Knuckles.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Shadow Banes', 
-    type:'Sickles', 
-    price:'8$', 
-    theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Shadow Banes.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Treasure Of The Tomb', 
-    type:'Composite Sword', 
-    price:'8$', 
-    theme: 'theme-gold', featured: true, 
-    image: 'public/image/mucvukhi/TreasureOfTheTomb.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Scorpion Sting', 
-    type:'Knuckles', 
-    price:'8$', featured: true,
-     theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Scorpion Sting.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-   name:'Azure Shards', 
-    type:'Knuckles', 
-    price:'5$', featured: true, hot: true,
-     theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Azure Shards.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-   name:'Crabs Fusion', 
-    type:'Knuckles', 
-    price:'5$', featured: true, 
-     theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Crabs Fusion.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-   name:'Ox Katars', 
-    type:'Katars', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Ox Katars.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-   name:'Shadow Lord', 
-    type:'Composite Sword', 
-    price:'5$', featured: true,
-    theme: 'theme-purple', 
-    image: 'public/image/mucvukhi/Shadow Lord.webp', 
-    desc:'',
-    video:''  
-  },
-  { 
-    name:'Spider-king Knuckles', 
-    type:'Knuckles', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Spider-king Knuckles.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Spark Of Rage (Magic)', 
-    type:'Magic', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Spark Of Rage (Magic).webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-   name:'Flames of Wrath (Magic)', 
-    type:'Magic', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Flames of Wrath (Magic).webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Amethyst Tonfas', 
-    type:'Tonfas', 
-    price:'5$', featured: true, 
-    theme: 'theme-purple',
-    image: 'public/image/mucvukhi/Amethyst Tonfas.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Orders Oath', 
-    type:'Claws', 
-    price:'5$', featured: true,
-    theme: 'theme-purple', 
-    image: 'public/image/mucvukhi/Orders Oath.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Striking Falcon', 
-    type:'Kusarigama', 
-    price:'5$', featured: true,
-    theme: 'theme-purple', 
-    image: 'public/image/mucvukhi/Striking Falcon.webp', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Alien Slime', 
-    type:'Tonfas', 
-    price:'8$', featured: true,
-    theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Alien Slime.webp', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Void Blade', 
-    type:'Kusarigama', 
-    price:'8$', featured: true,
-    theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Void Blade.webp', 
-    desc:'',
-    video:'' 
-  },
-   { 
-    name:'Scarlet Vengeance', 
-    type:'Katana', 
-    price:'8$', featured: true,
-    theme: 'theme-gold',
-    image: 'public/image/mucvukhi/Scarlet Vengeance.webp', 
-    desc:'',
-    video:'' 
-  },
-  { 
-    name:'Coming soon', 
-    type:'', 
-    price:'', 
-    theme: 'theme-gold', 
-    image: 'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png', 
-    desc:'',
-    video:'' 
-  },
+    image: 'public/image/mucvukhi/BurningPromises/BurningPromises.png',
+    desc: 'A katana wreathed in eternal flames. It can unleash special strikes and improve its owners combat ability.',
+    video: 'public/image/mucvukhi/BurningPromises/AbilityKatana.mp4'
+  }
 ];
 
 
@@ -1030,8 +693,8 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'Mũ', type:'Mũ', img:'public/image/giapmu/SetGiapMu/AoMuShades/PaidEquipments2.img_helm_ruthless_general.png'},
-      {name:'Áo Giáp', type:'Giáp', img:'public/image/giapmu/SetGiapMu/AoMuShades/PaidEquipments2.img_armor_sovereign.png'},
+      {name:'Helmet', type:'Helmet', img:'public/image/giapmu/SetGiapMu/AoMuShades/PaidEquipments2.img_helm_ruthless_general.png'},
+      {name:'Armor', type:'Armor', img:'public/image/giapmu/SetGiapMu/AoMuShades/PaidEquipments2.img_armor_sovereign.png'},
     ],
     price:'10$', 
   },
@@ -1042,8 +705,8 @@ const armors = [
     longDesc:'',
     video:'',
      pieces:[
-      {name:'Mũ', type:'Mũ', img:'public/image/giapmu/SetGiapMu/AoMuShadesVang/PaidEquipments.img_helm_golden_demon_mask.png'},
-      {name:'Áo Giáp', type:'Giáp', img:'public/image/giapmu/SetGiapMu/AoMuShadesVang/PaidEquipments.img_armor_hell_gate.png'},
+      {name:'Helmet', type:'Helmet', img:'public/image/giapmu/SetGiapMu/AoMuShadesVang/PaidEquipments.img_helm_golden_demon_mask.png'},
+      {name:'Armor', type:'Armor', img:'public/image/giapmu/SetGiapMu/AoMuShadesVang/PaidEquipments.img_armor_hell_gate.png'},
     ],
     price:'10$', hot: true
   },
@@ -1054,8 +717,8 @@ const armors = [
     longDesc:'',
     video:'',
      pieces:[
-      {name:'Mũ', type:'Mũ', img:'public/image/giapmu/SetGiapMu/AoMuShadesxanh/PaidEquipments.img_helm_monk_heritage.png'},
-      {name:'Áo Giáp', type:'Giáp', img:'public/image/giapmu/SetGiapMu/AoMuShadesxanh/PaidEquipments.img_armor_sound_of_silence.png'},
+      {name:'Helmet', type:'Helmet', img:'public/image/giapmu/SetGiapMu/AoMuShadesxanh/PaidEquipments.img_helm_monk_heritage.png'},
+      {name:'Armor', type:'Armor', img:'public/image/giapmu/SetGiapMu/AoMuShadesxanh/PaidEquipments.img_armor_sound_of_silence.png'},
     ],
     price:'10$', hot: true
   },
@@ -1066,9 +729,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'Mũ', type:'Mũ', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_helm_sailor.png'},
-      {name:'Áo Giáp', type:'Giáp', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_armor_sailor.png'},
-       {name:'Vũ Khí', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_weapon_sailor.png'},
+      {name:'Helmet', type:'Helmet', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_helm_sailor.png'},
+      {name:'Armor', type:'Armor', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_armor_sailor.png'},
+       {name:'Weapons', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/AoMuShadesSailor/SailorSet.img_weapon_sailor.png'},
     ],
     price:'10$',
   },
@@ -1079,11 +742,11 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'GlitchMask', type:'Mũ', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_helm_futurist.png'},
-      {name:'Crimson Hunter', type:'Giáp', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_armor_futurist.png'},
-      {name:'Hadronic Decay', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_weapon_futurist.png'},
-      {name:'Furious Maria', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_ranged_futurist.png'},
-      {name:'Plasma Cutter', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_magic_futurist.png'},
+      {name:'GlitchMask', type:'Helmet', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_helm_futurist.png'},
+      {name:'Crimson Hunter', type:'Armor', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_armor_futurist.png'},
+      {name:'Hadronic Decay', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_weapon_futurist.png'},
+      {name:'Furious Maria', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_ranged_futurist.png'},
+      {name:'Plasma Cutter', type:'Magic', img:'public/image/giapmu/SetGiapMu/FuturistAoMu/FuturistSet.img_magic_futurist.png'},
     ],
     price:'15$',
   },
@@ -1094,9 +757,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_helm_cyber_dragon.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_weapon_cyber_dragon.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_magic_cyber_dragon.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_helm_cyber_dragon.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_weapon_cyber_dragon.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/Cyber Dragon/CyberDragonSet.img_magic_cyber_dragon.png'},
     ],
     price:'10$',
   },
@@ -1107,9 +770,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_helm_fall24.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_weapon_fall24_scythe.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_weapon_fall24_sickles.png'},      
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_helm_fall24.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_weapon_fall24_scythe.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Fall2024/Fall2024Set.img_weapon_fall24_sickles.png'},      
     ],
     price:'10$',
   },
@@ -1120,9 +783,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_helm_forest_demon.png'},  
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_weapon_forest_demon.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_magic_forest_demon.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_helm_forest_demon.png'},  
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_weapon_forest_demon.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/ForestDemon/ForestDemonSet.img_magic_forest_demon.png'},
     ],
     price:'10$',
   },
@@ -1133,12 +796,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_helm_hw15_pumpkin.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_helm_hw15_witch.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_armor_hw15_wicked_veil.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_weapon_hw15_broom.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_weapon_hw15_scythe.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_ranged_hw15_skull.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_helm_hw15_pumpkin.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_helm_hw15_witch.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_armor_hw15_wicked_veil.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_weapon_hw15_broom.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_weapon_hw15_scythe.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2015/Halloween2015Set.img_ranged_hw15_skull.png'},
     ],
     price:'10$',
   },
@@ -1149,12 +812,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_helm_hw16_pumpkin.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_helm_hw16_witch.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_armor_hw16_mantle.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_weapon_hw16_scythe.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_weapon_hw16_sickles.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_ranged_hw16_bat.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_helm_hw16_pumpkin.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_helm_hw16_witch.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_armor_hw16_mantle.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_weapon_hw16_scythe.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_weapon_hw16_sickles.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2016/Halloween2016Set.img_ranged_hw16_bat.png'},
     ],
     price:'10$',
   },
@@ -1165,9 +828,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_helm_baron.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_armor_baron.png'},   
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_ranged_skulls.png'},     
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_helm_baron.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_armor_baron.png'},   
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Halloween2020/Halloween2020Set.img_ranged_skulls.png'},     
     ],
     price:'10$',
   },
@@ -1178,11 +841,11 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_helm_xmas14_santa.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_helm_xmas14_horns.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_armor_xmas14_santa.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_weapon_xmas14_canes.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_ranged_xmas14_snowballs.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_helm_xmas14_santa.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_helm_xmas14_horns.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_armor_xmas14_santa.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_weapon_xmas14_canes.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2015/NewYear2015Set.img_ranged_xmas14_snowballs.png'},
     ],
     price:'10$',
   },
@@ -1193,11 +856,11 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_helm_xmas15_horns.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_helm_xmas15_santa.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_armor_xmas15_santa.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_weapon_xmas15_canes.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_ranged_xmas15_snowballs.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_helm_xmas15_horns.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_helm_xmas15_santa.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_armor_xmas15_santa.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_weapon_xmas15_canes.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2016/NewYear2016Set.img_ranged_xmas15_snowballs.png'},
     ],
     price:'10$',
   },
@@ -1208,13 +871,13 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.helm_xmas19_horns.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.helm_xmas19_santa.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.armor_xmas19_santa.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.weapon_xmas19_candy.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.weapon_xmas19_glaive.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.ranged_xmas19_cookie.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.magic_xmas19_iceball.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.helm_xmas19_horns.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.helm_xmas19_santa.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.armor_xmas19_santa.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.weapon_xmas19_candy.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.weapon_xmas19_glaive.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.ranged_xmas19_cookie.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/NewYear2020/NewYear2020Set_1.magic_xmas19_iceball.png'},
     ],
     price:'10$',
   },
@@ -1225,12 +888,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.helm_ny19_hat.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.armor_ny19_mantle.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.weapon_ny19_mace.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.weapon_ny19_axes.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.ranged_ny19_donut.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.magic_ny19_snowball.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.helm_ny19_hat.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.armor_ny19_mantle.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.weapon_ny19_mace.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.weapon_ny19_axes.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.ranged_ny19_donut.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/NewYear2020V2/NewYear2020Set_2.magic_ny19_snowball.png'},
     ],
     price:'10$',
   },
@@ -1241,12 +904,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.helm_ny21_bread.png'},
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.helm_ny21_ice.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.armor_ny21_cuirass.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.weapon_icefruit_knuckles.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.ranged_snowfall_shurikens.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.magic_snow_globe.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.helm_ny21_bread.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.helm_ny21_ice.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.armor_ny21_cuirass.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.weapon_icefruit_knuckles.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.ranged_snowfall_shurikens.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/NewYear2021/NewYear2021Set.magic_snow_globe.png'},
     ],
     price:'10$',
   },
@@ -1257,11 +920,11 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.helm_shako.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.armor_viking_clothes.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.weapon_musket.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.ranged_berserk_axes.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.magic_cold_aura.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.helm_shako.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.armor_viking_clothes.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.weapon_musket.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.ranged_berserk_axes.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/NewYear2024/NewYear2024Set.magic_cold_aura.png'},
     ],
     price:'10$',
   },
@@ -1272,10 +935,10 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_helm_revenant.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_armor_revenant.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_weapon_revenant.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_magic_revenant.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_helm_revenant.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_armor_revenant.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_weapon_revenant.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/Revenant/RevenantSet.img_magic_revenant.png'},
     ],
     price:'10$',
   },
@@ -1286,12 +949,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.helm_summer21_santa.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.armor_kimono.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.armor_summer21_santa.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.weapon_summer21_sword.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.weapon_trident.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.ranged_ancient_chakram.png'},   
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.helm_summer21_santa.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.armor_kimono.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.armor_summer21_santa.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.weapon_summer21_sword.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.weapon_trident.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Summer2021/Summer2021Set.ranged_ancient_chakram.png'},   
     ],
     price:'10$',
   },
@@ -1302,10 +965,10 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_helm_street_tempest.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_armor_hoodie.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_weapon_moon_oath.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_weapon_urban_predator.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_helm_street_tempest.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_armor_hoodie.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_weapon_moon_oath.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Summer2025/Summer2025Set.img_weapon_urban_predator.png'},
     ],
     price:'10$',
   },
@@ -1316,12 +979,12 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_helm_val17_wings.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_armor_val17_mantle.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_fans.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_sai.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_trident.png'},
-      {name:'', type:'Vũ Khí Tầm Xa', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_ranged_val17_axe.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_helm_val17_wings.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_armor_val17_mantle.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_fans.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_sai.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_weapon_val17_trident.png'},
+      {name:'', type:'Ranged Weapon', img:'public/image/giapmu/SetGiapMu/Valantine2017/Valentine2017Set.img_ranged_val17_axe.png'},
     ],
     price:'10$',
   },
@@ -1332,9 +995,9 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Mũ', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_helm_val18_panda.png'},
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_armor_val18_hoodie.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_weapon_val18_panda.png'},
+      {name:'', type:'Helmet', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_helm_val18_panda.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_armor_val18_hoodie.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Valentine2018/Valentine2018Set.img_weapon_val18_panda.png'},
     ],
     price:'10$',
   },
@@ -1345,16 +1008,16 @@ const armors = [
     longDesc:'',
     video:'',
     pieces:[
-      {name:'', type:'Giáp', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.armor_march_8.png'},
-      {name:'', type:'Vũ Khí', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.fans_march_8.png'},
-      {name:'', type:'Phép Thuật', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.magic_march_8.png'},
+      {name:'', type:'Armor', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.armor_march_8.png'},
+      {name:'', type: 'Weapon', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.fans_march_8.png'},
+      {name:'', type:'Magic', img:'public/image/giapmu/SetGiapMu/Woman2024/WomanDay2024Set.magic_march_8.png'},
     ],
     price:'10$',
   },
 ];
 
 
-// MẢNH LẺ (Áo/Giáp/Mũ bán riêng, giống kiểu vũ khí)
+// MẢNH LẺ (Áo/Armor/Helmet bán riêng, giống kiểu vũ khí)
 const armorPieces = [
   {
     name:'Seed of Creation',
@@ -1388,290 +1051,14 @@ const armorPieces = [
 ];
 
 
-// DANH SÁCH SET - MỖI SET ĐỦ ĐÚNG 5 MẢNH
-//original:'15$', price:'15$', discount:'0%', hot: true
-const sets = [
-  {
-    name:'Revival',
-    image: 'public/image/set/set-revival/anhgioithieurevival.jpg',
-    longDesc:'Tấn công đối thủ để kích hoạt ngọn lửa chữa lành giúp phục hồi máu của bạn theo thời gian. Đòn đánh của bạn sẽ trở nên mạnh hơn chừng nào ngọn lửa chữa lành còn tồn tại. Nó sẽ biến mất (hoặc giảm hiệu ứng) nếu bạn bị trúng đòn.',
-    items:[
-      {name:'Mask of Honor', type:'Mảnh Đầu', img:'public/image/set/set-revival/HELM_C2_Z4_REVIVAL.webp'},
-      {name:'Authority', type:'Mảnh Thân', img:'public/image/set/set-revival/ARMOR_C2_Z4_REVIVAL.webp'},
-      {name:'Divine Slasher', type:'Vũ Khí', img:'public/image/set/set-revival/WEAPON_C2_Z4_REVIVAL_NAGINATA.webp'},
-      {name:'Shooting Stars', type:'Vũ Khí Từ Xa', img:'public/image/set/set-revival/RANGED_C2_Z4_REVIVAL_SHURIKEN.webp'},
-      {name:'Firmaments Punishment', type:'Phép Thuật', img:'public/image/set/set-revival/MAGIC_C2_Z4_REVIVAL_SKYFIST.webp'}
-    ],
-      price:'15$', 
-  },
-
-  {
-    name:'Devious Snow',
-    image: 'public/image/set/set-snow/anhgioithieusnow.jpg', 
-    longDesc:'Đánh dấu các đối thủ của bạn bằng một cú đánh chí mạng. Sau vài giây, một cột tuyết sẽ tấn công đối thủ đã được đánh dấu, gây cho họ một số lượng lớn sát thương!',
-    video:'',   
-    items:[
-      {name:'Frost Beard', type:'Mảnh Đầu', img:'public/image/set/set-snow/Helm_xmas16_santa.webp'},
-      {name:'Winter Breath Jacket', type:'Mảnh Thân', img:'public/image/set/set-snow/Armor_xmas16_santa.webp'},
-      {name:'Candy Rage', type:'Vũ Khí', img:'public/image/set/set-snow/Weapon_xmas16_candy.webp'},
-      {name:'Gingerbread Surprises', type:'Vũ Khí Tầm Xa', img:'public/image/set/set-snow/Ranged_xmas16_cookie.webp'},
-      {name:'Shard of Eternal Ice', type:'Phép Thuật', img:'public/image/set/set-snow/Magic_xmas16_iceball.webp'}
-    ],
-      price:'15$',
-  },
-
-  {
-    name:'Warlock',
-    image: 'public/image/set/set-warlock/anhgioithieuwarlock.jpg',
-    longDesc:'Đánh trúng kẻ địch để bao phủ chúng trong sự sa đọa, gây sát thương theo thời gian.',
-    items:[
-      {name:'Face of Tragedy', type:'Mảnh Đầu', img:'public/image/set/set-warlock/muwarlock.webp'},
-      {name:'Evening Sunset', type:'Mảnh Thân', img:'public/image/set/set-warlock/aowarlock.webp'},
-      {name:'Shepherds Staff', type:'Vũ Khí', img:'public/image/set/set-warlock/vukhiwarlock.webp'},
-      {name:'Morning Star', type:'Vũ Khí Từ Xa', img:'public/image/set/set-warlock/vukhituxawarlock.webp'},
-      {name:'Sloe Thorn', type:'Phép Thuật', img:'public/image/set/set-warlock/magicwarlock.webp'}
-    ],
-    price:'15$',
-  },
-
-  {
-    name:'Forest Guardian',
-    image: 'public/image/set/set-forestGuardian/anhgioithieuforestGuardian.jpg',
-    longDesc:'Chừng nào cơn bão tuyết còn bao phủ lấy bạn, sát thương sẽ không còn là mối đe dọa. Nếu ai đó dám chạm vào bạn, cơn bão tuyết sẽ truyền cho bạn sức mạnh và tăng sát thương',
-    items:[
-      {name:'Heartwood', type:'Mảnh Đầu', img:'public/image/set/set-forestguardian/ForestGuardianMu.webp'},
-      {name:'Deathfall', type:'Mảnh Thân', img:'public/image/set/set-forestguardian/ForestGuardianAo.webp'},
-      {name:'Beasts Fury	', type:'Vũ Khí', img:'public/image/set/set-forestguardian/ForestGuardianVuKhi.webp'},
-      {name:'Martens Bite', type:'Vũ Khí Từ Xa', img:'public/image/set/set-forestguardian/ForestGuardianVuKhiTuXa.webp'},
-      {name:'Death Grip', type:'Phép Thuật', img:'public/image/set/set-forestguardian/ForestGuardianMagic.webp'}
-    ],
-    price:'15$'
-  },
-
-  {
-    name:'Roaring Luminary',
-    image: 'public/image/set/set-volcano/anhgioithieuvolcano.jpg',
-  longDesc:'Gây thành công những cú đánh liên tiếp vào đối thủ để triệu tập những vũng lava trong toàn bộ khu vực. Khi đứng trên chúng, bạn sẽ không thể bị phá vỡ các khối của kẻ thù với những thiệt hại lớn! Tăng cơ hội gây ra cú đánh quyết định.',
-    items:[
-      {name:'Burning Wreath', type:'Mảnh Đầu', img:'public/image/set/set-volcano/muvolcano.webp'},
-      {name:'Ash Whisper', type:'Mảnh Thân', img:'public/image/set/set-volcano/aogiapvolcano.webp'},
-      {name:'Phoenix Song', type:'Vũ Khí', img:'public/image/set/set-volcano/kiemvolcano.webp'},
-      {name:'Dragons Tear', type:'Vũ Khí Từ Xa', img:'public/image/set/set-volcano/vukhitamxavolcano.webp'},
-      {name:'Roaring Caldera', type:'Phép Thuật', img:'public/image/set/set-volcano/magicvolcano.webp'}
-    ],
-    price:'15$',
-  },
-
-  {
-    name:'Cordyceps',
-    image: 'public/image/set/set-fungus/anhgioithieufungus.jpg', 
-    longDesc:'Tiếp tục đánh vào đối thủ của bạn cho đến khi nó tạo ra một bào tử trên họ. Một khi bào tử được tạo ra trên họ, nó sẽ truyền cho bạn sức sống của họ.',
-    items:[
-      {name:'All-Seeing Eye', type:'Mảnh Đầu', img:'public/image/set/set-fungus/Helm_fungus_set.webp'},
-      {name:'Mycelium Guardian', type:'Mảnh Thân', img:'public/image/set/set-fungus/Armor_fungus_set.webp'},
-      {name:'Guardians Wrath', type:' Vũ Khí', img:'public/image/set/set-fungus/Weapon_fungus_set.webp'},
-      {name:'Spore Carriers', type:'Vũ Khí Tầm Xa', img:'public/image/set/set-fungus/Ranged_fungus_set.webp'},
-      {name:'Spores of Discord', type:'Phép Thuật', img:'public/image/set/set-fungus/FungusSet.img_magic_fungus24.webp'}
-    ],
-    price:'15$',
-  },
-  
-  {
-    name:'Karcer',
-    image: 'public/image/set/set-karcer/anhgioithieukarcer.jpg',
-    longDesc:'Đánh dấu đối thủ bằng cách đánh trúng liên tiếp, điều này sẽ giúp bạn tăng sát thương gây ra và hồi lại lượng máu của mình.Gia tăng 12% tỷ lệ né tránh đòn đánh vật lý từ đối thủ, đồng thời tăng sát thương đòn đánh kế tiếp sau khi né thành công.',
-    items:[
-      {name:'Comatosis', type:'Mảnh Đầu', img:'public/image/set/set-karcer/KarcerSet.img_helm_karcer25.webp'},
-      {name:'Lethargy', type:'Mảnh Thân', img:'public/image/set/set-karcer/KarcerSet.img_armor_karcer25.webp'},
-      {name:'Claws of Perversity', type:'Vũ Khí', img:'public/image/set/set-karcer/KarcerSet.img_weapon_claws_karcer25.webp'},
-      {name:'Snake Reaper', type:'Vũ Khí Từ Xa', img:'public/image/set/set-karcer/KarcerSet.img_ranged_chakram_karcer25.webp'},
-      {name:'Mandibula', type:'Phép Thuật', img:'public/image/set/set-karcer/KarcerSet.img_magic_hunger_claws_karcer25.webp'}
-    ],
-    price:'15$',
-  },
-
-   {
-    name:'Henchmen',
-    image: 'public/image/set/set-wave/anhgioithieuwave.jpg',
-    longDesc:'Tích lũy sức mạnh của Vortex trong vòng 3 giây sau khi đánh vào đối thủ của bạn. Một khi bạn đã thu thập được sức mạnh, bạn có thể phóng ra Cleansing Wave bằng cách nhấn nút kỹ năng, gây sát thương phép cho đối thủ của bạn và kéo họ đi xa.',
-    items:[
-      {name:'Face of the Storm', type:'Mảnh Đầu', img:'public/image/set/set-wave/muwave.webp'},
-      {name:'Captains Overcoat', type:'Mảnh Thân', img:'public/image/set/set-wave/aowave.webp'},
-      {name:'Sea Slashers', type:'Vũ Khí', img:'public/image/set/set-wave/vukhiwave.webp'},
-      {name:'Poacher', type:'Vũ Khí Từ Xa', img:'public/image/set/set-wave/vukhituxawave.webp'},
-      {name:'Deep Waters Curse', type:'Phép Thuật', img:'public/image/set/set-wave/magicwave.webp'}
-    ],
-     price:'15$', 
-  },
-
-  {
-    name:'Cybermania Set',
-    image: 'public/image/set/set-spark/anhgioithieuspark.jpg',
-    longDesc:'Công nghệ tiên tiến của Simon cho phép bạn thả mìn, tăng sát thương từ vũ khí, giật điện đối thủ, hoặc bắn những tia laser mạnh mẽ từ Vệ tinh Tử thần.',
-    items:[
-      {name:'Enigmatic Headgear', type:'Mảnh Đầu', img:'public/image/set/set-spark/muspark.webp'},
-      {name:'Soldier of the Zenith', type:'Mảnh Thân', img:'public/image/set/set-spark/aospark.webp'},
-      {name:'Blade of Disorder', type:'Vũ Khí', img:'public/image/set/set-spark/vukhispark.webp'},
-      {name:'Peacemakers', type:'Vũ Khí Từ Xa', img:'public/image/set/set-spark/vukhitusaspark.webp'},
-      {name:'Core Impulse', type:'Phép Thuật', img:'public/image/set/set-spark/magicspark.webp'}
-    ],
-      price:'15$',
-  },
-
-  {
-    name:'Wolf',
-    image: 'public/image/set/set-wolf/anhgioithieuwolf.jpg',
-    longDesc:'Tấn công đối thủ bằng vũ khí khiến chúng bị chảy máu bởi Laceration. Laceration làm đối thủ mất máu khi chúng di chuyển.',
-    items:[
-      {name:'Law of the Pack', type:'Mảnh Đầu', img:'public/image/set/set-wolf/muwolf.webp'},
-      {name:'Leaders Oath', type:'Mảnh Thân', img:'public/image/set/set-wolf/aowolf.webp'},  
-      {name:'Drevars Heart', type:'Vũ Khí', img:'public/image/set/set-wolf/vukhiwolf.webp'},
-      {name:'Silver Tooth', type:'Vũ Khí Từ Xa', img:'public/image/set/set-wolf/vukhituxasoi.webp'}
-    ],
-    price:'15$', hot:true
-  },
-
-  {
-    name:'Torturous Nightmare',
-    image: 'public/image/set/set-torturousnightmare/anhgioithieutorturousnightmare.png',
-    longDesc:'Đòn đánh của bạn sẽ gây trạng thái Chảy máu (Bleeding) lên đối thủ, khiến chúng mất máu theo thời gian và giảm sát thương của đòn tấn công kế tiếp từ boss.',
-    items:[
-      {name:'Airwalker', type:'Mảnh Đầu', img:'public/image/set/set-torturousnightmare/musettn.webp'},
-      {name:'Utopian Glow', type:'Mảnh Thân', img:'public/image/set/set-torturousnightmare/aosettn.webp'},
-      {name:'Fireflies', type:'Vũ Khí', img:'public/image/set/set-torturousnightmare/vukhisettn.webp'},     
-    ],
-    price:'15$', hot:true
-  },
-
-  {
-    name:'Vampire Lord',
-    image: 'public/image/set/set-vampire/anhgioithieusetvampire.jpg',
-    longDesc:'Cuộc tấn công bằng vũ khí có 50% cơ hội gây chảy máu cho đối thủ trong 3 giây. Có thể làm mới mỗi giây; họ nhận 10% sát thương thực. Mỗi lần đối thủ bị sát thương từ chảy máu, bạn sẽ nhận được 1 stack. Nếu stack đạt 10, bạn có thể sử dụng Bloody Harvest.',
-    items:[
-      {name:'Bloodwing', type:'Mảnh Đầu', img:'public/image/set/set-vampire/VampireLordSet.img_helm_vampire_lord.png'},
-      {name:'Crimson Thirst', type:'Mảnh Thân', img:'public/image/set/set-vampire/VampireLordSet.img_armor_vampire_lord.png'},
-      {name:'Call of the Cursed', type:'Vũ Khí', img:'public/image/set/set-vampire/VampireLordSet.img_weapon_vampire_lord.png'},
-      {name:'Blood Spit', type:'Vũ Khí Từ Xa', img:'public/image/set/set-vampire/VampireLordSet.img_ranged_vampire_lord.png'},
-     
-    ],
-    price:'15$',
-  },
-
-  {
-    name:'Aztec',
-    image: 'public/image/set/set-aztec/anhgioithieu aztec.jpg',
-    longDesc:'Các cuộc tấn công của bạn sẽ định kỳ triệu tập một chùm sáng, và bạn sẽ tích lũy ít năng lượng ma thuật hơn.Cuộc tấn công ma thuật đầu tiên của bạn sẽ tung ra một loạt các chùm sáng và cấp cho bạn Hào quang ánh sáng, giúp giảm sát thương từ các cuộc tấn công và phục hồi sức khỏe cho bạn trong 12 giây',
-    items:[
-      {name:'Face of Metztli', type:'Mảnh Đầu', img:'public/image/set/set-aztec/Helm_face_of_metztli.webp'},
-      {name:'Ancestral Pride', type:'Mảnh Thân', img:'public/image/set/set-aztec/Armor_ancestral_pride.webp'},
-      {name:'Judges Cleaver', type:'Vũ Khí', img:'public/image/set/set-aztec/Vukhiaztec.webp'},
-      {name:'Pain Bound', type:'Vũ Khí Từ Xa', img:'public/image/set/set-aztec/Ranged_pain_bound.webp'},
-      {name:'Redemptive Gift', type:'Phép Thuật', img:'public/image/set/set-aztec/Magic_redemptive_gift.webp'}
-    ],
-    price:'15$',
-  },
-  
-//
-//Set10$
-//
-  {
-    name:'Frostbite',
-    image: 'public/image/set/set-sugerwaden/anhgioithieusetsugerwaden.jpg',
-    longDesc:'Tích lũy đủ số cộng dồn để đóng băng đối thủ. Trong trạng thái này, đối thủ sẽ bị chảy máu trong 3 giây tiếp theo. Phá vỡ trạng thái đóng băng sẽ gây ra một lượng sát thương khổng lồ!',
-    items:[
-     {name:'Fur Ear-Flap', type:'Mảnh Đầu', img:'public/image/set/set-sugerwaden/musugerwarden.webp'},
-      {name:'Padded Jacket', type:'Mảnh Thân', img:'public/image/set/set-sugerwaden/aosugerwarden.webp'},     
-      {name:'Surprise Waffles', type:'Vũ Khí', img:'public/image/set/set-sugerwaden/vukhisugerwarden.webp'},
-      {name:'Juicy Donut', type:'Vũ Khí Từ Xa', img:'public/image/set/set-sugerwaden/vukhituxasugerwarden.webp'},
-      {name:'Sugar Flash', type:'Phép Thuật', img:'public/image/set/set-sugerwaden/magicsugerwaden.webp'}
-    ],
-    price:'10$',
-  },
-  
-  {
-    name:'Squall',
-    image: 'public/image/set/set-squall/anhgioithieusetsquall.jpg',
-    longDesc:'Khi bạn đánh vào chân đối thủ (đá hạ/low kick), một cơn gió lốc sẽ thổi bay và làm ngã chúng. Bạn có thể bồi thêm một đòn đánh cực mạnh khi chúng đang ngã.',
-    items:[
-      {name:'Furious Bull', type:'Mảnh Đầu', img:'public/image/set/set-squall/musetsquall.webp'},
-      {name:'Shamans Whisper', type:'Mảnh Thân', img:'public/image/set/set-squall/aosetsquall.webp'},
-      {name:'Wolfs Grin', type:'Vũ Khí', img:'public/image/set/set-squall/vukhisetsquall.webp'},
-      {name:'Tears of the Wind', type:'Vũ Khí Từ Xa', img:'public/image/set/set-squall/vukhituxasetsquall.webp'},
-      {name:'Eye of the Storm', type:'Phép Thuật', img:'public/image/set/set-squall/magicsetsquall.webp'}
-    ],
-    price:'10$'
-  },
-
-  {
-    name:'Mirror World',
-    image: 'public/image/set/set-mirrorworld/anhgioithieumirrorworld.png',
-    longDesc:'Tấn công trúng đích để tích lũy thanh nộ. Khi đầy nộ, bạn sẽ tung ra một đòn đánh chí mạng (critical) với sát thương tăng cao và được hồi một lượng máu.',
-    items:[
-      {name:'Baroness Cylinder', type:'Mảnh Đầu', img:'public/image/set/set-mirrorworld/mumonkdo.webp'},
-      {name:'Voodoo Vest', type:'Mảnh Thân', img:'public/image/set/set-mirrorworld/aomonkdo.webp'},
-      {name:'Deaths Jaw', type:'Vũ Khí', img:'public/image/set/set-mirrorworld/vukhimonkdo.webp'},
-      {name:'Cursed Pins', type:'Vũ Khí Từ Xa', img:'public/image/set/set-mirrorworld/vukhituxamonkdo.webp'},
-      {name:'Dark Blood Magic', type:'Phép Thuật', img:'public/image/set/set-mirrorworld/magicmonkdo.webp'}
-    ],
-    price:'10$'
-  },
-
-  {
-    name:'Skanda Karma',
-    image: 'public/image/set/set-karma/anhgioithieusetkarma.png',
-    longDesc:'Đánh combo để nhận hiệu ứng bổ trợ (buff). Combo càng lớn hiệu ứng càng mạnh. Nếu máu thấp sẽ được hồi máu; nếu đầy máu sẽ tăng sát thương nhưng đổi lại bị trừ bớt máu.',
-    items:[
-      {name:'Crown of Kali', type:'Mảnh Đầu', img:'public/image/set/set-karma/mukarma.webp'},
-      {name:'Heart of Kshatriya', type:'Mảnh Thân', img:'public/image/set/set-karma/aokarma.webp'},
-      {name:'Rage of Indra', type:'Vũ Khí', img:'public/image/set/set-karma/vukhikarma.webp'},
-      {name:'Sky Shard', type:'Vũ Khí Từ Xa', img:'public/image/set/set-karma/vukhituxakarma.webp'},
-      {name:'Kundalini', type:'Phép Thuật', img:'public/image/set/set-karma/magickarma.webp'}
-    ],
-   price:'10$'
-  },
-
-  {
-    name:'Prototype Sakura',
-    image: 'public/image/set/set-sakura/anhgioithieusetsakura.jpg',
-    longDesc:'Mỗi đòn đánh trúng mục tiêu liên tục sẽ cộng dồn 3% tốc độ đánh, tối đa lên tới 30% tốc độ.',
-    items:[
-      {name:'Blossom Mask',type:'Mảnh Đầu', img:'public/image/set/set-sakura/musakura.webp'},
-      {name:'Sakura Phantom', type:'Mảnh Thân', img:'public/image/set/set-sakura/aosakura.webp'},
-      {name:'Iron Foliage', type:'Vũ Khí', img:'public/image/set/set-sakura/vukhisakura.webp'},
-      {name:'Petal Thrower', type:'Vũ Khí Từ Xa', img:'public/image/set/set-sakura/vukhisakura.webp'},
-      {name:'Thorn Dome', type:'Phép Thuật', img:'public/image/set/set-sakura/magicsakura.webp'}
-    ],
-   price:'10$',
-  },
-
-  {
-    name:'Stone Fetters',
-    image: 'public/image/set/set-dragon/anhgioithieudragonset.jpg',
-    longDesc:'Làm rung chuyển mặt đất bằng Cơn thịnh nộ và giải phóng Cơn giận dữ của Trái đất lên đối thủ của bạn!',
-    items:[
-      {name:'Gaze of Terror', type:'Mảnh Đầu', img:'public/image/set/set-dragon/mudragon.webp'},
-      {name:'Rebellious Scales', type:'Mảnh Thân', img:'public/image/set/set-dragon/aodragon.webp'},
-      {name:'Dragons Fangs', type:'Vũ Khí', img:'public/image/set/set-dragon/vukhidragon.webp'},
-      {name:'Doom Claw', type:'Vũ Khí Từ Xa', img:'public/image/set/set-dragon/vukhituxadragon.webp'},
-      {name:'Earths Wrath', type:'Phép Thuật', img:'public/image/set/set-dragon/magicdragon.webp'}
-    ],
-    price:'8$',
-  },
-
-  {
-    name:'Dream Of Spirits',
-    image: 'public/image/set/Set-DreamOfSpirits/ThumnailsetAmerican.jpg',
-    longDesc:'Tấn công kẻ thù để giải phóng linh hồn và tích tụ năng lượng phép thuật. Khi năng lượng phép thuật đầy, bạn sẽ biến thành một sinh vật để gây thêm sát thương và thay thế phép thuật của mình bằng Bão Linh Hồn – tích lũy đủ năng lượng để giải phóng sức mạnh hủy diệt',
-    items:[
-      {name:'Sachem s Roach', type:'Mảnh Đầu', img:'public/image/set/Set-DreamOfSpirits/AmericanMu.webp'},
-      {name:'Robe of Courage', type:'Mảnh Thân', img:'public/image/set/Set-DreamOfSpirits/AmericanAo.webp'},
-      {name:'Hand of Prairie', type:'Vũ Khí', img:'public/image/set/Set-DreamOfSpirits/AmericanVukhi.webp'},
-      {name:'Chieftains Tomahawk', type:'Vũ Khí Từ Xa', img:'public/image/set/Set-DreamOfSpirits/AmericanVukhiTuXa.webp'},
-      {name:'Spirit Wrath ', type:'Phép Thuật', img:'public/image/set/Set-DreamOfSpirits/AmericanMagic.webp'}
-    ],
-    price:'15$', hot:true
-  },
-];
+const sets = [{
+  name: 'Bloodmoon',
+  image: 'public/image/set/Bloodmoon.png',
+  longDesc: 'Boosts your attack power. At the start of battle, enemies bleed continuously for a limited time. After a set number of hits, enemies freeze and their bleeding intensifies. Attacks during this effect restore your health. Landing enough hits summons a beam that strikes enemies.',
+  video: 'public/video/Blood.mp4',
+  items: [],
+  price: ''
+}];
 
 
 
@@ -1679,21 +1066,21 @@ const sets = [
 //price:'5$', hot: true
 const others = [
   {
-    name:'Hành Động Hồ Sơ',
+    name:'Profile Emote',
     image: 'public/image/muckhac/HDSanhHermit.jpg',
-    longDesc:'Ngồi xuống và tạo dáng với tư thế ngồi thiền, thể hiện sự bình yên và tập trung trong tâm hồn.',   
+    longDesc:'Sit in a meditative pose that reflects inner peace and focus.',   
     pieces:[
-      {name:'Ngồi Thiền', type:'Hành Động', img:'public/image/muckhac/HDSanhHermit.jpg'},
+      {name:'Meditate', type:'Emote', img:'public/image/muckhac/HDSanhHermit.jpg'},
     ],
      price:'5$',
   },
 
   {
-    name:'Hành Động Hồ Sơ',
+    name:'Profile Emote',
     image: 'public/image/muckhac/HDSanhAztec.jpg',
-    longDesc:'Bay lên và tạo dáng với đôi cánh Aztec, thể hiện sự mạnh mẽ và quyền lực của bản thân.',   
+    longDesc:'Take flight with Aztec wings to show strength and power.',   
     pieces:[
-      {name:'Bay Aztec', type:'Hành Động', img:'public/image/muckhac/HDSanhAztec.jpg'},
+      {name:'Aztec Flight', type:'Emote', img:'public/image/muckhac/HDSanhAztec.jpg'},
     ],
      price:'5$',
   },
@@ -1701,12 +1088,12 @@ const others = [
   {
     name:'Set Drakaina',
     image: 'public/image/muckhac/SetDrakaina.png',
-    longDesc:'Drakaina phóng ra một luồng lốc xoáy đỏ rực lửa xung quanh mình, sau đó bay lơ lửng và dùng sức mạnh điều khiển vật thể từ xa xoay tròn những thanh kiếm theo chiều ngang. Cô ta lao về phía trước với tốc độ cao trong khi xoay tròn theo chiều ngang cùng với cơn lốc xoáy. Người chơi sẽ chịu sát thương nếu chạm phải những thanh kiếm đang bay. Bản thân Drakaina sẽ trở nên miễn nhiễm với các đòn tấn công cận chiến khi ở bên trong cơn lốc xoáy.',
+    longDesc:'Drakaina unleashes a blazing red whirlwind, then hovers and uses telekinetic power to spin swords around her. She charges forward at high speed inside the vortex. Players take damage if they touch the flying swords, while Drakaina is immune to melee attacks inside the whirlwind.',
     video:'public/image/muckhac/SkillDrakaina.mp4',
     pieces:[
-      {name:'X', type:'Mũ', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
-      {name:'Y', type:'Thân', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
-      {name:'Z', type:'Vũ Khí', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
+      {name:'X', type:'Helmet', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
+      {name:'Y', type:'Body', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
+      {name:'Z', type: 'Weapon', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
     ],
     price:'10$',
   },
@@ -1714,12 +1101,12 @@ const others = [
   {
     name:'Set Tenebris',
     image: 'public/image/muckhac/SetTenebris.webp',
-    longDesc:'Tenebris tích tụ năng lượng trong giây lát, rồi phóng ra một luồng tia sáng tím hủy diệt từ cơ thể, gây ra sát thương và hất văng người chơi. Tenebris sẽ miễn nhiễm với các đòn tấn công cận chiến khi sử dụng khả năng này.',
+    longDesc:'Tenebris briefly gathers energy, then releases a devastating purple beam from its body, damaging and knocking players back. It is immune to melee attacks while using this ability.',
     video:'public/image/muckhac/SkillTenebris.mp4',
     pieces:[
-      {name:'X', type:'Mũ', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
-      {name:'Y', type:'Thân', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
-      {name:'Z', type:'Vũ Khí', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
+      {name:'X', type:'Helmet', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
+      {name:'Y', type:'Body', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
+      {name:'Z', type: 'Weapon', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
     ],
     price:'10$',
   },
@@ -1727,12 +1114,12 @@ const others = [
   {
     name:'Set The Blackness',
     image: 'public/image/muckhac/SetBlackness.webp',
-    longDesc:'Bóng Tối có thể tạo ra một làn sóng năng lượng hắc ám dưới dạng một bàn tay khổng lồ từ phía sau người chơi.',
+    longDesc:'The Darkness can conjure a wave of dark energy in the form of a giant hand behind the player.',
     video:'public/image/muckhac/Skill TheBlackNess.mp4',
     pieces:[
-      {name:'X', type:'Mũ', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
-      {name:'Y', type:'Thân', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
-      {name:'Z', type:'Vũ Khí', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
+      {name:'X', type:'Helmet', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
+      {name:'Y', type:'Body', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
+      {name:'Z', type: 'Weapon', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
     ],
     price:'10$',
   },
@@ -1740,12 +1127,12 @@ const others = [
   {
     name:'Set Stalker',
     image: 'public/image/muckhac/SetStalker.png',
-    longDesc:' Stalker có thể nhảy lên một trong hai bức tường, mọc cánh và phóng mình lên, bay sang phía bên kia đấu trường trong khi đâm người chơi bằng móng vuốt. ',
+    longDesc:'Stalker can leap onto either wall, sprout wings, and fly across the arena while striking the player with its claws.',
     video:'public/image/muckhac/SkillStalker.mp4',
     pieces:[
-      {name:'X', type:'Mũ', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
-      {name:'Y', type:'Thân', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
-      {name:'Z', type:'Vũ Khí', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
+      {name:'X', type:'Helmet', img:'public/image/set/set-Unknown/UnknownSet.img_helm_unknown.png'},
+      {name:'Y', type:'Body', img:'public/image/set/set-Unknown/UnknownSet.img_armor_unknown.png'},
+      {name:'Z', type: 'Weapon', img:'public/image/set/set-Unknown/UnknownSet.img_weapon_unknown.png'}
     ],
     price:'10$',
   },
@@ -1753,7 +1140,7 @@ const others = [
   {
     name:'Colored Name + Emoji',
     image: 'public/image/muckhac/Doiten5.jpg',
-    longDesc:'Đổi tên nhân vật và màu của bạn trong game, thêm icon thú vị làm nổi bật tên của bạn.',
+    longDesc:'Change your in-game character name and color, and add an icon to make your name stand out.',
     video:'',
     pieces:[],
     price:'5$', hot:true
@@ -1762,7 +1149,7 @@ const others = [
   {
     name:'Colored ID + Emoji',
     image: 'public/image/muckhac/DoiID.jpg',
-    longDesc:'Đổi ID và thêm màu yêu thích của bạn trong game, thêm icon thú vị làm nổi bật ID của bạn.',
+    longDesc:'Change your in-game ID and color, and add an icon to make your ID stand out.',
     video:'',
     pieces:[],
     price:'5$',
@@ -1771,7 +1158,7 @@ const others = [
   {
     name:'Colored Clan Name + Emoji',
     image: 'public/image/muckhac/DoiTenClan.jpg',
-    longDesc:'Đổi tên và màu tên Clan của bạn trong game, thêm icon thú vị làm nổi bật tên của Clan.',
+    longDesc:'Change your clan name and its color, and add an icon to make the clan stand out.',
     video:'',
     pieces:[],
     price:'5$',
@@ -1780,7 +1167,7 @@ const others = [
   {
     name:'Prefix',
     image: 'public/image/muckhac/Prefix.jpg',
-    longDesc:'[    ] Tiền tố đặc biệt cho tên nhân vật của bạn, giúp bạn nổi bật hơn trong cộng đồng game.',
+    longDesc:'[    ] A special prefix for your character name that helps you stand out in the game community.',
     video:'',
     pieces:[],
     price:'5$',
@@ -1789,16 +1176,16 @@ const others = [
   {
     name:'Key ',
     image: 'public/image/muckhac/keyvang.webp',
-    longDesc:'Mua để nhận ngay 50Key Emberlord',
+    longDesc:'Buy now to receive 50 Emberlord Keys.',
     video:'',
     pieces:[],
     price:'5$',
   },
 
   {
-    name:'Rương Charges',
+    name:'Charges Chest',
     image: 'public/image/muckhac/Ruongitem5$.png',
-    longDesc:'Phù hợp cho những người mới chơi ,Mua để nhận ngay 1500 Large, 1500 Medium và 1500 Small',
+    longDesc:'Great for new players. Buy now to receive 1,500 Large, 1,500 Medium, and 1,500 Small charges.',
     video:'',
     pieces:[],
     price:'5$',
@@ -1811,7 +1198,7 @@ function renderOthers(list) {
   grid.innerHTML = data.map((o) => {
     const i = others.indexOf(o);
     const piecesHtml = o.pieces && o.pieces.length ? `
-      <div style="font-size:.7rem;color:var(--muted);padding:0 18px 4px;font-family:'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:1px;">Bao gồm (Ấn để xem chi tiết )</div>
+      <div style="font-size:.7rem;color:var(--muted);padding:0 18px 4px;font-family:'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:1px;">Includes (click to view details)</div>
       <div class="set-items-preview-grid">
         ${o.pieces.map((it, itemIdx) => `
           <div class="set-piece-box" title="${it.name}" onclick="event.stopPropagation(); zoomOtherPiece(${i}, ${itemIdx})">
@@ -1825,7 +1212,7 @@ function renderOthers(list) {
         <img class="set-img" src="${o.image}" alt="${o.name}">
       </div>
       <div class="set-header">
-        ${o.hot ? `<div class="hot-label">Bán chạy nhất</div>` : ''}
+        ${o.hot ? `<div class="hot-label">Best Seller</div>` : ''}
         <div class="set-name">${o.name}</div>
         ${o.longDesc ? `<div class="set-long-desc">${o.longDesc}</div>` : ''}
       </div>
@@ -1839,7 +1226,7 @@ function renderOthers(list) {
             <svg width="13" height="13" viewBox="0 0 24 24">
               <path d="M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.87 1.46h13.1c.87 0 1.64-.62 1.87-1.46l2.54-9.27L23 10c0-.55-.45-1-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
             </svg>
-            <span>Mua</span>
+            <span>Buy</span>
           </a>
         </div>
       </div>
@@ -1852,7 +1239,7 @@ function zoomOtherPiece(otherIdx, pieceIdx) {
   document.getElementById('lightboxImg').src = item.img;
   document.getElementById('lightboxImg').alt = item.name;
   document.getElementById('lightboxTitle').textContent = item.name;
-  document.getElementById('lightboxType').textContent = `Loại: ${item.type}`;
+  document.getElementById('lightboxType').textContent = `Type: ${item.type}`;
   const lb = document.getElementById('lightboxOverlay');
   lb.style.display = 'flex';
   lb.classList.add('open');
@@ -1861,14 +1248,14 @@ function zoomOtherPiece(otherIdx, pieceIdx) {
 function openOtherModal(idx) {
   const o = others[idx];
   const videoHtml = o.video ? `
-    <div class="modal-section-title">Video Hướng Dẫn & Review</div>
+    <div class="modal-section-title">Videos & Reviews</div>
     <div class="video-container">
       <iframe src="${o.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   ` : '';
   const piecesHtml = o.pieces && o.pieces.length ? `
     <div style="margin-bottom:14px">
-      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">Chi tiết bên trong</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">Included details</div>
       <div class="modal-items-grid">
         ${o.pieces.map((it, itemIdx) => `
           <div class="modal-piece-card" title="${it.name}" onclick="zoomOtherPiece(${idx}, ${itemIdx})">
@@ -1891,8 +1278,8 @@ function openOtherModal(idx) {
       <div><div class="modal-price">${o.price}</div></div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Mua Ngay</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Buy Now</a>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
 }
@@ -1905,8 +1292,8 @@ function renderWeapons(list) {
          <img src="${w.image}" class="item-real-img" alt="${w.name}">
       </div>
       <div class="item-body">
-        ${w.hot ? `<div class="hot-label">Bán chạy nhất</div>` : ''}
-        <div class="item-name">${w.name}</div>
+        ${w.hot ? `<div class="hot-label">Best Seller</div>` : ''}
+        <div class="item-name${w.name === 'Eye Of The Crimson Dawn' ? ' item-name-long' : ''}">${w.name}</div>
         <div class="item-sub">${w.type}</div>
         <div class="item-footer">
           <div class="item-price">${w.price}</div>
@@ -1914,7 +1301,7 @@ function renderWeapons(list) {
             <svg width="13" height="13" viewBox="0 0 24 24">
               <path d="M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.87 1.46h13.1c.87 0 1.64-.62 1.87-1.46l2.54-9.27L23 10c0-.55-.45-1-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
             </svg>
-            <span>Mua</span>
+            <span>Buy</span>
           </a>
         </div>
       </div>
@@ -1937,12 +1324,12 @@ function renderArmors(list) {
         <img class="set-img" src="${a.image}" alt="${a.name}">
       </div>
       <div class="set-header">
-        ${a.hot ? `<div class="hot-label">Bán chạy nhất</div>` : ''}
+        ${a.hot ? `<div class="hot-label">Best Seller</div>` : ''}
         <div class="set-name">${a.name}</div>
         ${a.longDesc ? `<div class="set-long-desc">${a.longDesc}</div>` : ''}
       </div>
 
-      <div style="font-size:.7rem;color:var(--muted);padding:0 18px 4px;font-family:'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:1px;">Bao gồm (Ấn để xem chi tiết)</div>
+      <div style="font-size:.7rem;color:var(--muted);padding:0 18px 4px;font-family:'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:1px;">Includes (click to view details)</div>
       <div class="set-items-preview-grid">
         ${a.pieces.map((it, itemIdx) => `
           <div class="set-piece-box" title="${it.name}" onclick="event.stopPropagation(); zoomArmorPiece(${idx}, ${itemIdx})">
@@ -1961,7 +1348,7 @@ function renderArmors(list) {
             <svg width="13" height="13" viewBox="0 0 24 24">
               <path d="M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.87 1.46h13.1c.87 0 1.64-.62 1.87-1.46l2.54-9.27L23 10c0-.55-.45-1-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
             </svg>
-            <span>Mua</span>
+            <span>Buy</span>
           </a>
         </div>
       </div>
@@ -1980,7 +1367,7 @@ function zoomArmorPiece(armorIdx, pieceIdx) {
   document.getElementById('lightboxImg').src = item.img;
   document.getElementById('lightboxImg').alt = item.name;
   document.getElementById('lightboxTitle').textContent = item.name;
-  document.getElementById('lightboxType').textContent = `Loại: ${item.type}`;
+  document.getElementById('lightboxType').textContent = `Type: ${item.type}`;
   const lb = document.getElementById('lightboxOverlay');
   lb.style.display = 'flex';
   lb.classList.add('open');
@@ -1989,7 +1376,7 @@ function zoomArmorPiece(armorIdx, pieceIdx) {
 function openArmorModal(idx) {
   const a = armors[idx];
   const videoHtml = a.video ? `
-    <div class="modal-section-title">Video Hướng Dẫn &amp; Review</div>
+    <div class="modal-section-title">Videos &amp; Reviews</div>
     <div class="video-container">
       <iframe src="${a.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
@@ -2002,7 +1389,7 @@ function openArmorModal(idx) {
     ${a.longDesc ? `<div class="modal-details">${a.longDesc}</div>` : ''}
     ${videoHtml}
     <div style="margin-bottom:14px">
-      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">Mũ Giáp đi kèm</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">Included Armor and Helmets</div>
       <div class="modal-items-grid">
         ${a.pieces.map((it, itemIdx) => `
           <div class="modal-piece-card" title="${it.name}" onclick="zoomArmorPiece(${idx}, ${itemIdx})">
@@ -2013,11 +1400,11 @@ function openArmorModal(idx) {
       </div>
     </div>
     <div class="modal-price-row">
-      <div><div style="font-size:.78rem;color:var(--muted)">Giá cả bộ:</div><div class="modal-price">${a.price}</div></div>
+      <div><div style="font-size:.78rem;color:var(--muted)">Bundle price:</div><div class="modal-price">${a.price}</div></div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Mua Cả Bộ</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Buy Full Set</a>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
 }
@@ -2030,7 +1417,7 @@ function renderArmorPieces(list) {
          <img src="${p.image}" class="item-real-img" alt="${p.name}">
       </div>
       <div class="item-body">
-        ${p.hot ? `<div class="hot-label">Bán chạy nhất</div>` : ''}
+        ${p.hot ? `<div class="hot-label">Best Seller</div>` : ''}
         <div class="item-name">${p.name}</div>
         <div class="item-sub">${p.type}</div>
         <div class="item-footer">
@@ -2039,7 +1426,7 @@ function renderArmorPieces(list) {
             <svg width="13" height="13" viewBox="0 0 24 24">
               <path d="M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.87 1.46h13.1c.87 0 1.64-.62 1.87-1.46l2.54-9.27L23 10c0-.55-.45-1-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
             </svg>
-            <span>Mua</span>
+            <span>Buy</span>
           </a>
         </div>
       </div>
@@ -2050,7 +1437,7 @@ function renderArmorPieces(list) {
 function openArmorPieceModal(idx) {
   const p = armorPieces[idx];
   const videoHtml = p.video ? `
-    <div class="modal-section-title">Video Hướng Dẫn &amp; Review</div>
+    <div class="modal-section-title">Videos &amp; Reviews</div>
     <div class="video-container">
       <iframe src="${p.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
@@ -2061,67 +1448,117 @@ function openArmorPieceModal(idx) {
     <div class="modal-item-img-container">
       <img src="${p.image}" class="modal-item-real-img" alt="${p.name}">
     </div>
-    <div class="modal-section-title"> Mô tả vật phẩm</div>
+    <div class="modal-section-title"> Item Description</div>
     ${p.desc ? `<div class="modal-details">${p.desc}</div>` : ''}
     ${videoHtml}
     <div class="modal-price-row">
       <div>
-        <div style="font-size:.78rem;color:var(--muted)">Giá bán:</div>
+        <div style="font-size:.78rem;color:var(--muted)">Price:</div>
         <div class="modal-price">${p.price}</div>
       </div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Mua Ngay</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Buy Now</a>
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('open');
 }
 
 function renderSets(list) {
-  const data = list || sets;
   const grid = document.getElementById('setGrid');
-  grid.innerHTML = data.map((s) => {
-    const idx = sets.indexOf(s);
-    return `<div class="set-card" onclick="openSetModal(${idx})">
-      <div class="set-preview">
-        <img class="set-img" src="${s.image}" alt="${s.name}">
-      </div>
-      <div class="set-header">
-        ${s.hot ? `<div class="hot-label">Bán chạy nhất</div>` : ''}
-        <div class="set-name">${s.name}</div>
-        ${s.longDesc ? `<div class="set-long-desc">${s.longDesc}</div>` : ''}
-      </div>
-      
-      <div style="font-size:.7rem;color:var(--muted);padding:0 18px 4px;font-family:'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:1px;">Bao gồm (Ấn để xem chi tiết)</div>
-      <div class="set-items-preview-grid">
-        ${s.items.map((it, itemIdx) => `
-          <div class="set-piece-box" title="${it.name}" onclick="event.stopPropagation(); zoomPiece(${idx}, ${itemIdx})">
-            <img src="${it.img}" alt="${it.name}">
-            <div class="set-piece-tooltip">${it.name}</div>
-          </div>
-        `).join('')}
-      </div>
-
-      <div class="set-footer">
-        <div>
-          <div class="set-price">${s.price}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <a href="javascript:void(0)" class="btn-buy-card" onclick="event.stopPropagation();openContactChoice();">
-            <svg width="13" height="13" viewBox="0 0 24 24">
-              <path d="M17.21 9l-4.38-6.56c-.19-.28-.51-.42-.83-.42-.32 0-.64.14-.83.43L6.79 9H2c-.55 0-1 .45-1 1 0 .09.01.18.04.27l2.54 9.27c.23.84 1 1.46 1.87 1.46h13.1c.87 0 1.64-.62 1.87-1.46l2.54-9.27L23 10c0-.55-.45-1-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
-            </svg>
-            <span>Mua</span>
-          </a>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
+  if (!grid) return;
+  const set = (list || sets)[0];
+  if (!set) {
+    grid.innerHTML = '<p class="set-search-empty">No sets found.</p>';
+    return;
+  }
+  grid.innerHTML = `<article class="bloodmoon-offer">
+    <div class="bloodmoon-art-frame"><button class="bloodmoon-preview-trigger" type="button" onclick="openBloodmoonViewer()" aria-label="Open and zoom the Bloodmoon set image"><img class="bloodmoon-art" src="${set.image}" alt="Shadow Fight 2 Bloodmoon set artwork"></button></div>
+    <h2 class="bloodmoon-name">${set.name}</h2>
+    <p class="bloodmoon-description">${set.longDesc}</p>
+    <section class="bloodmoon-video-section" aria-label="Bloodmoon set video">
+      <div class="modal-section-title review-title">REVIEW</div>
+      <div class="video-container"><video controls playsinline preload="metadata" poster="${set.image}"><source src="${set.video}" type="video/mp4">Your browser does not support the video element.</video></div>
+    </section>
+    <a class="royal-pass-buy bloodmoon-buy" href="https://t.me/Sql_so" target="_blank" rel="noopener noreferrer">Buy Now</a>
+  </article>`;
 }
 
+let bloodmoonZoomScale = 1;
+let bloodmoonReturnFocus = null;
+let bloodmoonPreviousOverflow = '';
+
+function setBloodmoonZoom(scale) {
+  bloodmoonZoomScale = Math.min(4, Math.max(1, scale));
+  const image = document.getElementById('bloodmoonViewerImage');
+  image.style.transform = `scale(${bloodmoonZoomScale})`;
+  image.style.cursor = bloodmoonZoomScale > 1 ? 'zoom-out' : 'zoom-in';
+}
+
+function zoomBloodmoon(amount) {
+  setBloodmoonZoom(bloodmoonZoomScale + amount);
+}
+
+function toggleBloodmoonZoom() {
+  setBloodmoonZoom(bloodmoonZoomScale > 1 ? 1 : 2);
+}
+
+function openBloodmoonViewer() {
+  const viewer = document.getElementById('bloodmoonViewer');
+  bloodmoonReturnFocus = document.activeElement;
+  bloodmoonPreviousOverflow = document.body.style.overflow;
+  viewer.hidden = false;
+  document.body.style.overflow = 'hidden';
+  setBloodmoonZoom(1);
+  document.querySelector('.bloodmoon-viewer-close').focus();
+}
+
+function closeBloodmoonViewer() {
+  const viewer = document.getElementById('bloodmoonViewer');
+  if (viewer.hidden) return;
+  viewer.hidden = true;
+  document.body.style.overflow = bloodmoonPreviousOverflow;
+  if (bloodmoonReturnFocus && typeof bloodmoonReturnFocus.focus === 'function') bloodmoonReturnFocus.focus();
+}
+
+document.addEventListener('keydown', event => {
+  if (document.getElementById('bloodmoonViewer')?.hidden) return;
+  if (event.key === 'Escape') closeBloodmoonViewer();
+  if (event.key === '+' || event.key === '=') zoomBloodmoon(.25);
+  if (event.key === '-' || event.key === '_') zoomBloodmoon(-.25);
+});
+
+const bloodmoonViewerStage = document.getElementById('bloodmoonViewerStage');
+let bloodmoonLastPinchDistance = 0;
+bloodmoonViewerStage.addEventListener('wheel', event => {
+  event.preventDefault();
+  zoomBloodmoon(event.deltaY < 0 ? .12 : -.12);
+}, { passive: false });
+bloodmoonViewerStage.addEventListener('touchstart', event => {
+  if (event.touches.length === 2) {
+    const dx = event.touches[0].clientX - event.touches[1].clientX;
+    const dy = event.touches[0].clientY - event.touches[1].clientY;
+    bloodmoonLastPinchDistance = Math.hypot(dx, dy);
+  }
+}, { passive: true });
+bloodmoonViewerStage.addEventListener('touchmove', event => {
+  if (event.touches.length !== 2) return;
+  event.preventDefault();
+  const dx = event.touches[0].clientX - event.touches[1].clientX;
+  const dy = event.touches[0].clientY - event.touches[1].clientY;
+  const distance = Math.hypot(dx, dy);
+  if (bloodmoonLastPinchDistance) setBloodmoonZoom(bloodmoonZoomScale + (distance - bloodmoonLastPinchDistance) * .004);
+  bloodmoonLastPinchDistance = distance;
+}, { passive: false });
+bloodmoonViewerStage.addEventListener('touchend', event => {
+  if (event.touches.length < 2) bloodmoonLastPinchDistance = 0;
+}, { passive: true });
+
 function filterSets() {
-  const txt = document.getElementById('setSearchInput').value.toLowerCase();
+  const input = document.getElementById('setSearchInput');
+  if (!input) return;
+  const txt = input.value.trim().toLowerCase();
   const filtered = sortWeaponsPriceShuffled(sets.filter(s => s.name.toLowerCase().includes(txt)));
   renderSets(filtered);
 }
@@ -2131,7 +1568,7 @@ function zoomPiece(setIdx, itemIdx) {
   document.getElementById('lightboxImg').src = item.img;
   document.getElementById('lightboxImg').alt = item.name;
   document.getElementById('lightboxTitle').textContent = item.name;
-  document.getElementById('lightboxType').textContent = `Loại: ${item.type}`;
+  document.getElementById('lightboxType').textContent = `Type: ${item.type}`;
   
   const lb = document.getElementById('lightboxOverlay');
   lb.style.display = 'flex';
@@ -2149,23 +1586,14 @@ function closeLightboxIfOutside(e) {
 }
 
 function openContactChoice() {
-  document.getElementById('contactFbLink').href = FACEBOOK_URL;
-  document.getElementById('contactTeleLink').href = TELEGRAM_URL;
-  document.getElementById('contactOverlay').classList.add('open');
-  document.getElementById('contactOverlay').style.display = 'flex';
-}
-function closeContactChoice() {
-  document.getElementById('contactOverlay').classList.remove('open');
-  document.getElementById('contactOverlay').style.display = 'none';
-}
-function closeContactIfOutside(e) {
-  if (e.target === document.getElementById('contactOverlay')) closeContactChoice();
+  document.getElementById('modalContent').innerHTML = "<div class=\"modal-title\">Stay Tuned</div><div class=\"modal-details\">Ordering is not available right now. Stay tuned for the new Private Server 3 version.</div><div class=\"modal-actions\"><button class=\"btn-cancel\" onclick=\"closeModal()\">Got It</button></div>";
+  document.getElementById('modalOverlay').classList.add('open');
 }
 
 function openWeaponModal(idx) {
   const w = weapons[idx];
   const videoHtml = w.video ? `
-    <div class="modal-section-title"> Video Hướng Dẫn & Review</div>
+    <div class="modal-section-title review-title">REVIEW</div>
     <div class="video-container">
       <iframe src="${w.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
@@ -2176,18 +1604,18 @@ function openWeaponModal(idx) {
     <div class="modal-item-img-container ${w.theme || 'theme-gold'}">
       <img src="${w.image}" class="modal-item-real-img" alt="${w.name}">
     </div>
-    <div class="modal-section-title"> Mô tả vật phẩm</div>
+    <div class="modal-section-title"> Item Description</div>
     ${w.desc ? `<div class="modal-details">${w.desc}</div>` : ''}
     ${videoHtml}
     <div class="modal-price-row">
       <div>
-        <div style="font-size:.78rem;color:var(--muted)">Giá bán:</div>
+        <div style="font-size:.78rem;color:var(--muted)">Price:</div>
         <div class="modal-price">${w.price}</div>
       </div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Mua Ngay</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Buy Now</a>
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('open');
@@ -2196,12 +1624,12 @@ function openWeaponModal(idx) {
 const vipTiers = {
   gold: {
     title: '⚜️ VIP SUBSCRIPTION ⚜️',
-    desc: 'Đăng ký ngay gói VIP để nhận đầy đủ các đặc quyền và các Item giới hạn độc quyền.',
+    desc: 'Join VIP today for the full set of perks and exclusive limited items.',
     price: '10$'
   },
   silver: {
     title: '💎 VIP SUBSCRIPTION 💎',
-    desc: 'Gói VIP giá rẻ, phù hợp cho người mới bắt đầu, vẫn nhận thêm reward và daily quest hấp dẫn.',
+    desc: 'An affordable VIP plan for new players, with extra rewards and engaging daily quests.',
     price: '5$'
   }
 };
@@ -2213,13 +1641,13 @@ function openVipModal(tier) {
     ${v.desc ? `<div class="modal-details">${v.desc}</div>` : ''}
     <div class="modal-price-row">
       <div>
-        <div style="font-size:.78rem;color:var(--muted)">Giá gói:</div>
-        <div class="modal-price">${v.price} <span style="font-size:0.9rem;color:var(--muted)">/ 30 ngày</span></div>
+        <div style="font-size:.78rem;color:var(--muted)">Plan price:</div>
+        <div class="modal-price">${v.price} <span style="font-size:0.9rem;color:var(--muted)">/ 30 days</span></div>
       </div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Đăng ký ngay</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Subscribe Now</a>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
 }
@@ -2227,7 +1655,7 @@ function openVipModal(tier) {
 function openSetModal(idx) {
   const s = sets[idx];
   const videoHtml = s.video ? `
-    <div class="modal-section-title">Video Hướng Dẫn & Review</div>
+    <div class="modal-section-title">Videos & Reviews</div>
     <div class="video-container">
       <iframe src="${s.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
@@ -2240,7 +1668,7 @@ function openSetModal(idx) {
     ${s.longDesc ? `<div class="modal-details">${s.longDesc}</div>` : ''}
     ${videoHtml}
     <div style="margin-bottom:14px">
-      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">Danh sách 5 mảnh</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:1px;text-transform:uppercase;">5 Set Pieces</div>
       <div class="modal-items-grid">
         ${s.items.map((it, itemIdx) => `
           <div class="modal-piece-card" title="${it.name}" onclick="zoomPiece(${idx}, ${itemIdx})">
@@ -2254,8 +1682,8 @@ function openSetModal(idx) {
       <div><div class="modal-price">${s.price}</div></div>
     </div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Mua Set Ngay</a>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="javascript:void(0)" class="btn-confirm" onclick="closeModal();openContactChoice();">✔ Buy Set Now</a>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
 }
@@ -2266,12 +1694,6 @@ function closeModal() {
 }
 function closeModalIfOutside(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
 
-function closeAnnounce() {
-  document.getElementById('announceOverlay').classList.remove('open');
-}
-window.addEventListener('DOMContentLoaded', function() {
-  document.getElementById('announceOverlay').classList.add('open');
-});
 
 function shuffleArray(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -2315,28 +1737,47 @@ function switchTab(tab) {
     a.classList.toggle('active', a.dataset.tab===tab);
   });
   if (tab === 'set') {
-    renderSets(sortWeaponsPriceShuffled(sets));
+    filterSets();
   }
   if (tab === 'weapon') {
     renderWeapons(sortWeaponsPriceShuffled(weapons));
   }
-  if (tab === 'armor') {
-    renderArmors(sortWeaponsPriceShuffled(armors));
-    renderArmorPieces(sortWeaponsPriceShuffled(armorPieces));
-  }
-  if (tab === 'khac') {
-    renderOthers(sortWeaponsPriceShuffled(others));
+}
+function toggleRoyalPass(card) {
+  const selected = card.getAttribute('aria-checked') !== 'true';
+  card.setAttribute('aria-checked', String(selected));
+  card.classList.toggle('is-selected', selected);
+}
+function handleRoyalPassKey(event, card) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggleRoyalPass(card);
   }
 }
+// Pause decorative motion off-screen or in a background tab to keep the page
+// responsive and save battery on phones and lower-powered devices.
+(() => {
+  const card = document.querySelector('.royal-pass-card');
+  if (!card) return;
+  let inView = true;
+  const syncMotion = () => card.classList.toggle('is-paused', !inView || document.hidden);
+  document.addEventListener('visibilitychange', syncMotion);
+  if ('IntersectionObserver' in window) {
+    const motionObserver = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting);
+      syncMotion();
+    }, { rootMargin: '80px', threshold: 0 });
+    motionObserver.observe(card);
+  }
+  syncMotion();
+})();
 document.querySelectorAll('nav a,.mobile-nav a').forEach(a=>{
   a.addEventListener('click',e=>{e.preventDefault();switchTab(a.dataset.tab);});
 });
 
 renderWeapons(sortWeaponsPriceShuffled(weapons));
-renderArmors(sortWeaponsPriceShuffled(armors));
-renderArmorPieces(sortWeaponsPriceShuffled(armorPieces));
 renderSets(sortWeaponsPriceShuffled(sets));
-renderOthers(sortWeaponsPriceShuffled(others));
 </script>
+<script src="public/js/royal-pass-css.js?v=3"></script>
 </body>
 </html>
