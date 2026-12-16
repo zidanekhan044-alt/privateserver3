@@ -154,7 +154,7 @@
   .royal-pass-buy:hover,.royal-pass-buy:focus-visible{transform:translateY(-3px) scale(1.025);filter:brightness(1.14);box-shadow:0 0 18px rgba(0,204,255,.78),0 0 42px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.5);outline:2px solid rgba(150,239,255,.8);outline-offset:3px;}
   .bloodmoon-offer{width:min(100%,1040px);margin:0 auto;display:grid;justify-items:center;gap:22px;}
   .bloodmoon-art-frame{width:100%;overflow:hidden;border:3px solid #ff263e;border-radius:18px;background:#08080a;box-shadow:0 0 0 2px rgba(255,38,62,.24),0 0 28px rgba(255,27,52,.68),0 0 54px rgba(217,23,42,.36),0 14px 38px rgba(0,0,0,.28);}
-  .bloodmoon-preview-trigger{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;}
+  .bloodmoon-preview-trigger{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;}
   .bloodmoon-art{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;transition:filter .2s ease;}
   .bloodmoon-preview-trigger:hover .bloodmoon-art,.bloodmoon-preview-trigger:focus-visible .bloodmoon-art{filter:brightness(1.08);}
   .bloodmoon-name{margin:0;color:#e0002b;font-family:'Saira','Be Vietnam Pro',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;letter-spacing:.08em;text-align:center;text-shadow:0 0 8px rgba(255,15,43,.62),0 0 22px rgba(210,0,32,.48);}
@@ -164,15 +164,11 @@
   .review-title{color:#45d5ff!important;text-shadow:0 0 12px rgba(23,185,255,.42);}
   .set-search-empty{grid-column:1/-1;margin:22px 0;color:var(--muted);text-align:center;}
   .bloodmoon-buy{min-width:230px;}
-  .bloodmoon-viewer[hidden]{display:none!important;}
-  .bloodmoon-viewer{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;padding:clamp(10px,3vw,32px);background:rgba(2,4,10,.88);backdrop-filter:blur(10px);}
-  .bloodmoon-viewer-panel{width:min(100%,1440px);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:clamp(12px,2vw,22px);border:1px solid rgba(255,95,110,.55);border-radius:18px;background:linear-gradient(145deg,#171923,#08090e 74%);box-shadow:0 0 35px rgba(225,32,48,.24),0 25px 80px rgba(0,0,0,.65);}
-  .bloodmoon-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-  .bloodmoon-viewer-title{margin:0;color:#fff;font-size:1.1rem;font-weight:800;letter-spacing:.08em;}
-  .bloodmoon-viewer-close{min-width:42px;min-height:42px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;}
-  .bloodmoon-viewer-close:hover{background:rgba(255,255,255,.17);}
-  .bloodmoon-viewer-stage{min-height:0;max-height:calc(100dvh - 190px);overflow:auto;display:grid;place-items:center;border-radius:12px;background:#05060a;touch-action:pan-x pan-y;overscroll-behavior:contain;}
-  .bloodmoon-viewer-image{display:block;width:100%;height:auto;max-height:calc(100dvh - 130px);padding:3px;border:3px solid #ff263e;border-radius:10px;background:#05060a;box-shadow:0 0 0 2px rgba(255,38,62,.24),0 0 28px rgba(255,27,52,.68),0 0 54px rgba(217,23,42,.36);object-fit:contain;transform:scale(1);transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;cursor:zoom-in;}
+  .modal.bloodmoon-modal{border-color:rgba(255,55,75,.86);box-shadow:0 0 0 1px rgba(255,38,62,.25),0 10px 50px rgba(0,0,0,.6),0 0 38px rgba(230,20,45,.3);}
+  .bloodmoon-modal .modal-title{color:#ff435b;text-shadow:0 0 12px rgba(255,35,65,.38);}
+  .bloodmoon-modal-image{height:auto;min-height:180px;max-height:320px;padding:0;border:2px solid rgba(255,50,70,.75);background:#08080a;box-shadow:0 0 20px rgba(255,38,62,.24);}
+  .bloodmoon-modal-image .modal-item-real-img{display:block;width:100%;height:auto;max-height:316px;object-fit:contain;padding:0;}
+  .bloodmoon-modal .modal-section-title{color:#ff5369;}
   @keyframes royalPassShine{0%,14%{opacity:0;transform:translate3d(0,0,0) rotate(22deg)}18%{opacity:1}47%{opacity:1;transform:translate3d(470%,0,0) rotate(22deg)}55%,100%{opacity:0;transform:translate3d(470%,0,0) rotate(22deg)}}
   @keyframes royalPhoenixAppear{0%{opacity:0;transform:translateY(18px) scale(.84)}66%{opacity:1;transform:translateY(-4px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
   @keyframes royalPhoenixFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
@@ -183,7 +179,7 @@
   @keyframes royalPhoenixAura{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.62;transform:scale(1.04)}}
   @keyframes royalPhoenixFlame{0%,100%{opacity:.18;transform:translateX(-50%) scale(.88,.84)}50%{opacity:.42;transform:translateX(-50%) scale(1.04,1.1)}}
   @keyframes royalPassBuyGlow{0%,100%{box-shadow:0 0 12px rgba(0,191,255,.48),0 0 25px rgba(37,99,235,.26),inset 0 1px 0 rgba(255,255,255,.34)}50%{box-shadow:0 0 19px rgba(0,210,255,.78),0 0 38px rgba(37,99,235,.44),inset 0 1px 0 rgba(255,255,255,.42)}}
-  @media(max-width:680px){.royal-pass-card{grid-template-columns:1fr;gap:18px;padding:22px 18px}.royal-pass-mark{min-height:300px}.royal-pass-phoenix{width:min(100%,240px)}.royal-pass-heading{justify-content:center}.royal-pass-subheading{text-align:center;margin:5px 0 14px}.royal-pass-features{grid-template-columns:1fr;gap:8px}.royal-pass-price{margin-top:18px}.royal-pass-buy{width:100%;max-width:360px}.bloodmoon-offer{gap:16px}.bloodmoon-art-frame{border-radius:12px}.bloodmoon-buy{width:100%;max-width:360px}.bloodmoon-viewer{padding:8px}.bloodmoon-viewer-panel{gap:8px;padding:10px;border-radius:14px}.bloodmoon-viewer-stage{max-height:calc(100dvh - 100px)}.bloodmoon-viewer-image{max-height:calc(100dvh - 120px)}}
+  @media(max-width:680px){.royal-pass-card{grid-template-columns:1fr;gap:18px;padding:22px 18px}.royal-pass-mark{min-height:300px}.royal-pass-phoenix{width:min(100%,240px)}.royal-pass-heading{justify-content:center}.royal-pass-subheading{text-align:center;margin:5px 0 14px}.royal-pass-features{grid-template-columns:1fr;gap:8px}.royal-pass-price{margin-top:18px}.royal-pass-buy{width:100%;max-width:360px}.bloodmoon-offer{gap:16px}.bloodmoon-art-frame{border-radius:12px}.bloodmoon-buy{width:100%;max-width:360px}.bloodmoon-modal-image{min-height:140px;max-height:240px}.bloodmoon-modal-image .modal-item-real-img{max-height:236px}}
   @media(prefers-reduced-motion:reduce){.royal-pass-card::before,.royal-pass-buy,.royal-pass-css-rig,.royal-pass-wingbeat,.royal-pass-frame,.royal-pass-blue-flame,.royal-pass-phoenix::before{animation:none}.royal-pass-wingbeat{opacity:1;transform:none}.royal-pass-frame-1{opacity:1}.royal-pass-frame-2,.royal-pass-frame-3,.royal-pass-frame-4{opacity:0}.royal-pass-card,.royal-pass-buy{transition:none}}
 
   /* WEAPON GRID */
@@ -619,18 +615,6 @@
   <div class="modal" id="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div id="modalContent"></div>
-  </div>
-</div>
-
-<div class="bloodmoon-viewer" id="bloodmoonViewer" role="dialog" aria-modal="true" aria-labelledby="bloodmoonViewerTitle" hidden onclick="if(event.target===this) closeBloodmoonViewer()">
-  <div class="bloodmoon-viewer-panel">
-    <div class="bloodmoon-viewer-head">
-      <h2 class="bloodmoon-viewer-title" id="bloodmoonViewerTitle">Bloodmoon Set</h2>
-      <button class="bloodmoon-viewer-close" type="button" aria-label="Close image viewer" onclick="closeBloodmoonViewer()">✕</button>
-    </div>
-    <div class="bloodmoon-viewer-stage" id="bloodmoonViewerStage">
-      <img class="bloodmoon-viewer-image" id="bloodmoonViewerImage" src="public/image/set/Bloodmoon.png" alt="Bloodmoon set, click to zoom" role="button" tabindex="0" onclick="toggleBloodmoonZoom()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBloodmoonZoom()}" draggable="false">
-    </div>
   </div>
 </div>
 
@@ -1474,7 +1458,7 @@ function renderSets(list) {
     return;
   }
   grid.innerHTML = `<article class="bloodmoon-offer">
-    <div class="bloodmoon-art-frame"><button class="bloodmoon-preview-trigger" type="button" onclick="openBloodmoonViewer()" aria-label="Open and zoom the Bloodmoon set image"><img class="bloodmoon-art" src="${set.image}" alt="Shadow Fight 2 Bloodmoon set artwork"></button></div>
+    <div class="bloodmoon-art-frame"><button class="bloodmoon-preview-trigger" type="button" onclick="openBloodmoonModal()" aria-label="Open Bloodmoon set details"><img class="bloodmoon-art" src="${set.image}" alt="Shadow Fight 2 Bloodmoon set artwork"></button></div>
     <h2 class="bloodmoon-name">${set.name}</h2>
     <p class="bloodmoon-description">${set.longDesc}</p>
     <section class="bloodmoon-video-section" aria-label="Bloodmoon set video">
@@ -1484,76 +1468,6 @@ function renderSets(list) {
     <a class="royal-pass-buy bloodmoon-buy" href="https://t.me/Sql_so" target="_blank" rel="noopener noreferrer">Buy Now</a>
   </article>`;
 }
-
-let bloodmoonZoomScale = 1;
-let bloodmoonReturnFocus = null;
-let bloodmoonPreviousOverflow = '';
-
-function setBloodmoonZoom(scale) {
-  bloodmoonZoomScale = Math.min(4, Math.max(1, scale));
-  const image = document.getElementById('bloodmoonViewerImage');
-  image.style.transform = `scale(${bloodmoonZoomScale})`;
-  image.style.cursor = bloodmoonZoomScale > 1 ? 'zoom-out' : 'zoom-in';
-}
-
-function zoomBloodmoon(amount) {
-  setBloodmoonZoom(bloodmoonZoomScale + amount);
-}
-
-function toggleBloodmoonZoom() {
-  setBloodmoonZoom(bloodmoonZoomScale > 1 ? 1 : 2);
-}
-
-function openBloodmoonViewer() {
-  const viewer = document.getElementById('bloodmoonViewer');
-  bloodmoonReturnFocus = document.activeElement;
-  bloodmoonPreviousOverflow = document.body.style.overflow;
-  viewer.hidden = false;
-  document.body.style.overflow = 'hidden';
-  setBloodmoonZoom(1);
-  document.querySelector('.bloodmoon-viewer-close').focus();
-}
-
-function closeBloodmoonViewer() {
-  const viewer = document.getElementById('bloodmoonViewer');
-  if (viewer.hidden) return;
-  viewer.hidden = true;
-  document.body.style.overflow = bloodmoonPreviousOverflow;
-  if (bloodmoonReturnFocus && typeof bloodmoonReturnFocus.focus === 'function') bloodmoonReturnFocus.focus();
-}
-
-document.addEventListener('keydown', event => {
-  if (document.getElementById('bloodmoonViewer')?.hidden) return;
-  if (event.key === 'Escape') closeBloodmoonViewer();
-  if (event.key === '+' || event.key === '=') zoomBloodmoon(.25);
-  if (event.key === '-' || event.key === '_') zoomBloodmoon(-.25);
-});
-
-const bloodmoonViewerStage = document.getElementById('bloodmoonViewerStage');
-let bloodmoonLastPinchDistance = 0;
-bloodmoonViewerStage.addEventListener('wheel', event => {
-  event.preventDefault();
-  zoomBloodmoon(event.deltaY < 0 ? .12 : -.12);
-}, { passive: false });
-bloodmoonViewerStage.addEventListener('touchstart', event => {
-  if (event.touches.length === 2) {
-    const dx = event.touches[0].clientX - event.touches[1].clientX;
-    const dy = event.touches[0].clientY - event.touches[1].clientY;
-    bloodmoonLastPinchDistance = Math.hypot(dx, dy);
-  }
-}, { passive: true });
-bloodmoonViewerStage.addEventListener('touchmove', event => {
-  if (event.touches.length !== 2) return;
-  event.preventDefault();
-  const dx = event.touches[0].clientX - event.touches[1].clientX;
-  const dy = event.touches[0].clientY - event.touches[1].clientY;
-  const distance = Math.hypot(dx, dy);
-  if (bloodmoonLastPinchDistance) setBloodmoonZoom(bloodmoonZoomScale + (distance - bloodmoonLastPinchDistance) * .004);
-  bloodmoonLastPinchDistance = distance;
-}, { passive: false });
-bloodmoonViewerStage.addEventListener('touchend', event => {
-  if (event.touches.length < 2) bloodmoonLastPinchDistance = 0;
-}, { passive: true });
 
 function filterSets() {
   const input = document.getElementById('setSearchInput');
@@ -1619,6 +1533,33 @@ function openWeaponModal(idx) {
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openBloodmoonModal() {
+  const set = sets.find(item => item.name === 'Bloodmoon');
+  if (!set) return;
+  document.getElementById('modal').classList.add('bloodmoon-modal');
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">${set.name}</div>
+    <div class="modal-item-img-container bloodmoon-modal-image">
+      <img src="${set.image}" class="modal-item-real-img" alt="${set.name} set artwork">
+    </div>
+    <div class="modal-section-title">Item Description</div>
+    <div class="modal-details">${set.longDesc}</div>
+    <div class="modal-section-title review-title">REVIEW</div>
+    <div class="video-container">
+      <video controls playsinline preload="metadata" poster="${set.image}">
+        <source src="${set.video}" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <a href="https://t.me/Sql_so" class="btn-confirm" target="_blank" rel="noopener noreferrer">✔ Buy Now</a>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.querySelector('.modal-close').focus();
 }
 
 const vipTiers = {
@@ -1690,6 +1631,7 @@ function openSetModal(idx) {
 
 function closeModal() { 
   document.getElementById('modalContent').innerHTML = '';
+  document.getElementById('modal').classList.remove('bloodmoon-modal');
   document.getElementById('modalOverlay').classList.remove('open'); 
 }
 function closeModalIfOutside(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
