@@ -214,6 +214,10 @@
       radial-gradient(circle at 50% 40%, rgba(255,195,60,0.55) 0%, transparent 68%),
       linear-gradient(135deg,#4a3308 0%,#66450c 100%);
   }
+  .item-img-wrap.theme-blue{
+    border:1px solid rgba(92,220,255,.7);
+    background:radial-gradient(circle at 50% 45%,rgba(17,174,255,.4) 0%,transparent 68%),linear-gradient(135deg,#061b36 0%,#123c65 100%);
+  }
   .item-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(transparent,var(--card));}
   .hot-badge{position:absolute;top:4px;right:4px;z-index:3;width:38px;height:38px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 6px rgba(255,60,20,0.6));}
   .hot-badge svg{width:36px;height:36px;}
@@ -226,6 +230,9 @@
   .item-sub{font-size:.75rem;color:var(--muted);margin-bottom:10px;}
   .item-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .item-price{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent);}
+  .weapon-art-card .item-name,.weapon-art-card .item-sub{text-align:center;}
+  .weapon-frozen-card .item-name{color:#58dfff;text-shadow:0 0 14px rgba(36,196,255,.35);}
+  .weapon-dark-wings-card .item-name{color:#ff465f;text-shadow:0 0 14px rgba(255,43,77,.35);}
 
   /* NÚT MUA */
   .btn-buy-card {
@@ -305,13 +312,15 @@
   }
   .modal-item-img-container.theme-red::before,
   .modal-item-img-container.theme-purple::before,
-  .modal-item-img-container.theme-gold::before{
+  .modal-item-img-container.theme-gold::before,
+  .modal-item-img-container.theme-blue::before{
     content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(circle at 50% 50%, transparent 52%, rgba(0,0,0,0.55) 100%);
   }
   .modal-item-img-container.theme-red::after,
   .modal-item-img-container.theme-purple::after,
-  .modal-item-img-container.theme-gold::after{
+  .modal-item-img-container.theme-gold::after,
+  .modal-item-img-container.theme-blue::after{
     content:'';position:absolute;top:50%;left:50%;width:160%;height:160%;z-index:1;pointer-events:none;
     transform:translate(-50%,-50%);
   }
@@ -352,6 +361,12 @@
   .modal-item-img-container.theme-gold::after{
     background:conic-gradient(from 0deg, transparent 0deg, rgba(255,225,150,0.26) 35deg, transparent 90deg, transparent 190deg, rgba(255,255,255,0.10) 225deg, transparent 275deg, transparent 360deg);
   }
+  .modal-item-img-container.theme-blue{
+    border-width:2px;border-color:rgba(92,220,255,.72);
+    background:radial-gradient(circle at 50% 42%,rgba(17,174,255,.38) 0%,rgba(17,174,255,.1) 35%,transparent 68%),linear-gradient(135deg,#07182c 0%,#102d4a 55%,#15486d 100%);
+    box-shadow:0 0 0 2px rgba(74,207,255,.16),0 0 26px rgba(35,177,245,.28),inset 0 0 42px rgba(35,177,245,.12);
+  }
+  .modal-item-img-container.theme-blue::after{background:conic-gradient(from 0deg,transparent 0deg,rgba(83,221,255,.18) 35deg,transparent 90deg,transparent 190deg,rgba(255,255,255,.08) 225deg,transparent 275deg,transparent 360deg);}
   .modal-item-real-img{width:100%;height:100%;object-fit:contain;padding:10px;position:relative;z-index:2;}
   .modal-set-img{width:100%;height:100%;object-fit:cover;}
 
@@ -640,6 +655,24 @@
 // theme: 'theme-gold', theme-gold → Legendary Gold (vàng)
 // theme: 'theme-red', theme-red → Mythic Crimson (đỏ)
 const weapons = [
+  {
+    name: 'Frozen Dragon',
+    type: 'Twin Blades',
+    price: 'Ask for price', featured: true, hot: false,
+    theme: 'theme-blue', cardClass: 'weapon-art-card weapon-frozen-card',
+    image: 'public/image/mucvukhi/FrozenDragon.png',
+    desc: 'A pair of icy dragon-themed blades.',
+    video: ''
+  },
+  {
+    name: 'Dark Wings',
+    type: 'Twin Blades',
+    price: 'Ask for price', featured: true, hot: false,
+    theme: 'theme-red', cardClass: 'weapon-art-card weapon-dark-wings-card',
+    image: 'public/image/mucvukhi/DarkWings.png',
+    desc: 'A crimson pair of wing-inspired blades.',
+    video: ''
+  },
   {
     name: 'Eye Of The Crimson Dawn',
     type: 'Guandao',
@@ -1275,7 +1308,7 @@ function openOtherModal(idx) {
 function renderWeapons(list) {
   const grid = document.getElementById('weaponGrid');
   grid.innerHTML = list.map((w,i) => `
-    <div class="item-card" role="button" tabindex="0" aria-label="Open ${w.name} details" onclick="openWeaponModal(${weapons.indexOf(w)})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openWeaponModal(${weapons.indexOf(w)})}">
+    <div class="item-card ${w.cardClass || ''}" role="button" tabindex="0" aria-label="Open ${w.name} details" onclick="openWeaponModal(${weapons.indexOf(w)})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openWeaponModal(${weapons.indexOf(w)})}">
       <div class="item-img-wrap ${w.theme || 'theme-purple'}">
          <img src="${w.image}" class="item-real-img" alt="${w.name}">
       </div>
