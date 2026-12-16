@@ -218,9 +218,9 @@
     border:1px solid rgba(92,220,255,.7);
     background:radial-gradient(circle at 50% 45%,rgba(17,174,255,.4) 0%,transparent 68%),linear-gradient(135deg,#061b36 0%,#123c65 100%);
   }
-  .item-img-wrap.theme-steel{
-    border:1px solid rgba(167,190,219,.5);
-    background:radial-gradient(circle at 50% 42%,rgba(111,143,183,.23) 0%,transparent 68%),linear-gradient(135deg,#171f2c 0%,#273244 100%);
+  .item-img-wrap.theme-dark-wings{
+    border:1px solid rgba(166,112,126,.42);
+    background:radial-gradient(circle at 50% 42%,rgba(133,34,55,.18) 0%,transparent 70%),linear-gradient(135deg,#15171d 0%,#242329 100%);
   }
   .item-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(transparent,var(--card));}
   .hot-badge{position:absolute;top:4px;right:4px;z-index:3;width:38px;height:38px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 6px rgba(255,60,20,0.6));}
@@ -236,17 +236,14 @@
   .item-price{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent);}
   .weapon-art-card .item-name,.weapon-art-card .item-sub{text-align:center;}
   .weapon-frozen-card .item-name{color:#58dfff;text-shadow:0 0 14px rgba(36,196,255,.35);}
-  .weapon-dark-wings-card .item-name{color:#f1c4ce;text-shadow:0 0 10px rgba(200,144,162,.22);}
-  .weapon-eye-card .item-name{color:#ff806c;text-shadow:0 0 14px rgba(255,73,76,.3);}
+  .weapon-dark-wings-card .item-name{color:#ff465f;text-shadow:0 0 14px rgba(255,43,77,.35);}
+  .weapon-eye-card .item-name{color:#ff4c66;text-shadow:0 0 14px rgba(255,48,76,.32);}
   .weapon-void-card .item-name{color:#c5a0ff;text-shadow:0 0 14px rgba(143,91,255,.36);}
   .weapon-burning-card .item-name{color:#ffb34d;text-shadow:0 0 14px rgba(255,103,24,.36);}
-  .weapon-frozen-card .hot-label{color:#58dfff;text-shadow:0 0 9px rgba(36,196,255,.32);}
-  .weapon-dark-wings-card .hot-label{color:#f1c4ce;text-shadow:0 0 8px rgba(200,144,162,.2);}
-  .weapon-eye-card .hot-label{color:#ff806c;text-shadow:0 0 8px rgba(255,73,76,.24);}
-  .weapon-void-card .hot-label{color:#c5a0ff;text-shadow:0 0 8px rgba(143,91,255,.28);}
-  .weapon-burning-card .hot-label{color:#ffb34d;text-shadow:0 0 8px rgba(255,103,24,.28);}
   .weapon-art-card .item-real-img{mix-blend-mode:screen;filter:drop-shadow(0 0 12px rgba(36,196,255,.16));}
-  .weapon-dark-wings-card .item-real-img{filter:drop-shadow(0 0 10px rgba(177,198,230,.16));}
+  .weapon-dark-wings-card .item-img-wrap{height:190px;background-color:#17171c;}
+  .weapon-dark-wings-card .item-img-wrap::after{display:none;}
+  .weapon-dark-wings-card .item-real-img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 0 12px rgba(255,43,77,.2));}
   .weapon-art-card:hover .item-img-wrap{filter:brightness(1.12) saturate(1.08);}
 
   /* NÚT MUA */
@@ -683,7 +680,7 @@ const weapons = [
     name: 'Dark Wings',
     type: 'Tonfas',
     price: '5$', featured: true, hot: true,
-    theme: 'theme-steel', cardClass: 'weapon-art-card weapon-dark-wings-card',
+    theme: 'theme-dark-wings', cardClass: 'weapon-art-card weapon-dark-wings-card',
     image: 'public/image/mucvukhi/DarkWings-weapon.png',
     desc: 'A crimson pair of wing-inspired blades.',
     video: ''
