@@ -79,8 +79,8 @@
 
   /* VIP */
   .vip-single{max-width:940px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;}
-  .vip-card-main{border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a2410 0%,#332c14 100%);border:2px solid rgba(232,160,32,0.55);cursor:pointer;transition:all .25s;}
-  .vip-card-main:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(232,160,32,0.2);}
+  .vip-card-main{border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a2410 0%,#332c14 100%);border:2px solid rgba(232,160,32,0.55);cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+  .vip-card-main:hover{transform:translateY(-5px);border-color:rgba(232,160,32,.7);box-shadow:0 10px 35px rgba(232,160,32,.14);}
   .vip-glow{position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,0.15) 0%,transparent 70%);}
   .vip-crown{font-size:3rem;margin-bottom:10px;display:block;}
   .icon-badge{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;z-index:1;}
@@ -98,7 +98,7 @@
 
   /* VIP SILVER (gói giá rẻ) */
   .vip-card-main.silver{background:linear-gradient(135deg,#22242f 0%,#2a2f3e 100%);border:2px solid rgba(180,190,205,0.4);}
-  .vip-card-main.silver:hover{box-shadow:0 16px 50px rgba(180,190,205,0.15);}
+  .vip-card-main.silver:hover{border-color:rgba(205,217,237,.7);box-shadow:0 10px 35px rgba(180,190,205,.16);}
   .vip-card-main.silver .vip-glow{background:radial-gradient(circle,rgba(180,190,205,0.15) 0%,transparent 70%);}
   .vip-card-main.silver .vip-tier-label{color:#c7cede;text-shadow:0 0 30px rgba(180,190,205,0.35);}
   .vip-card-main.silver .vip-big-price{color:#c7cede;}
@@ -106,8 +106,9 @@
   .vip-card-main.silver .vip-perks li::before{color:#c7cede;}
   .vip-card-main.silver .btn-vip-main{background:#c7cede;color:#0a0c14;}
   .vip-card-main.silver .btn-vip-main:hover{background:#e0e5f0;}
-  .vip-card-main.download-card{cursor:default;}
-  .vip-card-main.download-card:hover{transform:none;box-shadow:none;}
+  .vip-card-main.download-card{display:block;cursor:pointer;color:inherit;text-decoration:none;}
+  .vip-card-main.download-card:focus-visible{outline:2px solid rgba(205,217,237,.85);outline-offset:4px;}
+  .download-card-cta{display:block;pointer-events:none;}
 
   /* ROYAL PASS */
   #sec-vip>.section-title{color:#45d5ff;border-bottom-color:rgba(69,213,255,.34);text-shadow:0 0 18px rgba(23,185,255,.38);}
@@ -116,6 +117,7 @@
   .royal-pass-card::before{content:'';position:absolute;z-index:2;inset:-50% auto -50% -40%;width:34%;transform:translate3d(0,0,0) rotate(22deg);background:linear-gradient(90deg,transparent 0%,rgba(164,236,255,.2) 30%,rgba(241,252,255,.72) 50%,rgba(167,232,255,.24) 70%,transparent 100%);animation:royalPassShine 3.1s ease-in-out infinite;will-change:transform,opacity;backface-visibility:hidden;pointer-events:none;}
   .royal-pass-card:hover,.royal-pass-card:focus-visible{transform:translateY(-5px);border-color:#b5f3ff;box-shadow:0 0 0 4px rgba(73,205,255,.2),0 0 34px rgba(35,177,245,.38),0 18px 46px rgba(48,155,210,.24);}
   .royal-pass-card.is-selected{border-color:#b5f3ff;background:linear-gradient(135deg,#384c5d 0%,#303d4d 52%,#3c4e60 100%);box-shadow:0 0 0 4px rgba(103,207,255,.2),0 0 34px rgba(35,177,245,.38),0 18px 48px rgba(48,155,210,.26);}
+  .royal-pass-card:active{transform:translateY(-2px) scale(.995);}
   .royal-pass-mark{position:relative;z-index:1;min-height:300px;display:grid;place-items:center;align-content:center;gap:8px;border:1px solid rgba(178,207,230,.26);border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(27,179,255,.27),transparent 66%),linear-gradient(145deg,rgba(21,31,47,.38),rgba(110,125,147,.16));}
   .royal-pass-phoenix{position:relative;display:block;width:min(100%,280px);aspect-ratio:1;isolation:isolate;contain:layout paint;}
   .royal-pass-phoenix::before{content:'';position:absolute;z-index:0;inset:13% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(36,188,255,.22),rgba(13,93,255,.09) 48%,transparent 72%);filter:blur(16px);opacity:0;}
@@ -189,6 +191,8 @@
   .items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
   .item-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .25s;position:relative;cursor:pointer;}
   .item-card:hover{transform:translateY(-5px);border-color:rgba(232,160,32,0.55);box-shadow:0 10px 35px rgba(232,160,32,0.14);}
+  .item-card:focus-visible,.set-card:focus-visible{outline:2px solid rgba(232,160,32,.75);outline-offset:3px;}
+  .item-card:active,.set-card:active,.vip-card-main:active{transform:translateY(-2px) scale(.995);}
   .item-img-wrap{
     height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:13px 13px 0 0;
   }
@@ -258,7 +262,7 @@
   /* SET GRID */
   .set-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;}
   .set-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .25s;cursor:pointer;}
-  .set-card:hover{transform:translateY(-4px);box-shadow:0 10px 35px rgba(0,0,0,0.5);border-color:rgba(232,160,32,0.4);}
+  .set-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(232,160,32,0.14);border-color:rgba(232,160,32,0.55);}
   .set-preview{height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#161a2c 0%,#202844 100%);position:relative;overflow:hidden;}
   .set-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,var(--card));}
   .set-img{width:100%;height:100%;object-fit:cover;}
@@ -470,7 +474,6 @@
     /* Trang chủ: card nhỏ gọn trên điện thoại */
     #sec-trangchu .vip-single{grid-template-columns:repeat(2,1fr);gap:10px;}
     #sec-trangchu .vip-card-main{padding:16px 10px 14px;border-radius:14px;}
-    #sec-trangchu .vip-card-main:hover{transform:none;}
     #sec-trangchu .vip-single > .vip-card-main:first-child{grid-column:1 / -1;}
     #sec-trangchu .icon-badge{width:42px;height:42px;margin-bottom:8px;}
     #sec-trangchu .icon-badge svg{width:20px !important;height:20px !important;}
@@ -480,7 +483,6 @@
     /* VIP: card gọn hơn trên điện thoại */
     #sec-vip .vip-single{gap:12px;}
     #sec-vip .vip-card-main{padding:18px 16px;border-radius:14px;}
-    #sec-vip .vip-card-main:hover{transform:none;}
     #sec-vip .vip-crown{font-size:1.8rem;margin-bottom:4px;}
     #sec-vip .vip-tier-label{font-size:1.15rem;letter-spacing:2px;}
     #sec-vip .vip-tagline{font-size:.78rem;margin:3px 0 10px;}
@@ -492,7 +494,6 @@
     #sec-vip .btn-vip-main{padding:10px;font-size:.85rem;letter-spacing:1.2px;}
     /* Armor & Helmet: card gọn hơn trên điện thoại */
     #sec-armor .set-grid{gap:10px;}
-    #sec-armor .set-card:hover{transform:none;}
     #sec-armor .set-preview{height:100px;}
     #sec-armor .set-header{padding:8px 12px 4px;}
     #sec-armor .set-name{font-size:.88rem;margin-bottom:0;}
@@ -558,13 +559,13 @@
       Welcome to <strong style="color:var(--accent)"><span style="color:#d8b4fe">Private Server 3</span></strong> — your source for exclusive VIP perks, weapons, armor, and gear sets for Shadow Fight 2 Private Server 3.
     </p>
     <div class="vip-single">
-      <div class="vip-card-main silver download-card" style="text-align:center;">
+      <a class="vip-card-main silver download-card" href="release.html" target="_blank" rel="noopener noreferrer" aria-label="Open the Private Server 3 release page" style="text-align:center;">
         <div class="vip-glow"></div>
         <span class="icon-badge" style="background:linear-gradient(135deg,#f5b942,#e8940c);box-shadow:0 8px 20px rgba(232,148,12,0.4);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#241800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
         <div class="vip-tier-label" style="font-size:1.5rem;">DOWNLOAD GAME</div>
         <div class="vip-tagline">Download Shadow Fight 2 Private Server 3</div>
-        <button class="btn-vip-main" type="button" onclick="window.open('release.html','_blank','noopener')">⬇ Download APK</button>
-      </div>
+        <span class="btn-vip-main download-card-cta">⬇ Download APK</span>
+      </a>
     </div>
   </section>
   <section class="section" id="sec-vip">
@@ -1194,7 +1195,7 @@ function renderOthers(list) {
           </div>
         `).join('')}
       </div>` : '';
-    return `<div class="set-card" onclick="openOtherModal(${i})">
+    return `<div class="set-card" role="button" tabindex="0" aria-label="Open ${o.name} details" onclick="openOtherModal(${i})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openOtherModal(${i})}">
       <div class="set-preview">
         <img class="set-img" src="${o.image}" alt="${o.name}">
       </div>
@@ -1274,7 +1275,7 @@ function openOtherModal(idx) {
 function renderWeapons(list) {
   const grid = document.getElementById('weaponGrid');
   grid.innerHTML = list.map((w,i) => `
-    <div class="item-card" onclick="openWeaponModal(${weapons.indexOf(w)})">
+    <div class="item-card" role="button" tabindex="0" aria-label="Open ${w.name} details" onclick="openWeaponModal(${weapons.indexOf(w)})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openWeaponModal(${weapons.indexOf(w)})}">
       <div class="item-img-wrap ${w.theme || 'theme-purple'}">
          <img src="${w.image}" class="item-real-img" alt="${w.name}">
       </div>
@@ -1306,7 +1307,7 @@ function renderArmors(list) {
   const grid = document.getElementById('armorGrid');
   grid.innerHTML = list.map((a) => {
     const idx = armors.indexOf(a);
-    return `<div class="set-card" onclick="openArmorModal(${idx})">
+    return `<div class="set-card" role="button" tabindex="0" aria-label="Open ${a.name} details" onclick="openArmorModal(${idx})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openArmorModal(${idx})}">
       <div class="set-preview">
         <img class="set-img" src="${a.image}" alt="${a.name}">
       </div>
@@ -1399,7 +1400,7 @@ function openArmorModal(idx) {
 function renderArmorPieces(list) {
   const grid = document.getElementById('armorPieceGrid');
   grid.innerHTML = list.map((p) => `
-    <div class="item-card" onclick="openArmorPieceModal(${armorPieces.indexOf(p)})">
+    <div class="item-card" role="button" tabindex="0" aria-label="Open ${p.name} details" onclick="openArmorPieceModal(${armorPieces.indexOf(p)})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openArmorPieceModal(${armorPieces.indexOf(p)})}">
       <div class="item-img-wrap ${p.theme || 'theme-purple'}">
          <img src="${p.image}" class="item-real-img" alt="${p.name}">
       </div>
