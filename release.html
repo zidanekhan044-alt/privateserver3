@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#121214">
+  <meta name="theme-color" content="#182433">
   <title>Private Server 3 — Release</title>
   <style>
     * { box-sizing: border-box; }
@@ -15,40 +15,84 @@
       place-items: center;
       padding: 24px;
       color: #f2efe6;
-      background: radial-gradient(ellipse at top, #292342 0%, #121214 62%);
+      background: radial-gradient(ellipse at 50% 30%, rgba(35, 161, 225, .2) 0%, transparent 42%), #121214;
       font-family: 'Segoe UI', Arial, sans-serif;
     }
     main {
-      width: min(100%, 720px);
-      padding: clamp(32px, 7vw, 72px) 28px;
+      width: min(100%, 820px);
+      min-height: 340px;
+      padding: clamp(42px, 8vw, 88px) 28px;
       text-align: center;
-      border: 1px solid rgba(245, 185, 66, .48);
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(38, 39, 58, .96), rgba(24, 28, 46, .96));
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .48), 0 0 44px rgba(245, 185, 66, .12);
+      display: grid;
+      align-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #37cfff;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #3a404c 0%, #303642 52%, #3b414d 100%);
+      box-shadow: 0 0 0 3px rgba(73, 190, 255, .13), 0 0 25px rgba(35, 161, 225, .28), 0 14px 38px rgba(0, 0, 0, .35);
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease;
+      animation: card-arrive .7s cubic-bezier(.2,.75,.25,1) both;
+    }
+    main::before {
+      content: '';
+      position: absolute;
+      inset: -60% auto -60% -40%;
+      width: 34%;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(164,236,255,.2) 30%, rgba(241,252,255,.72) 50%, rgba(167,232,255,.24) 70%, transparent);
+      animation: card-shine 3.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+    main:hover, main:focus-visible, main[aria-checked="true"] {
+      transform: translateY(-5px);
+      border-color: #b5f3ff;
+      box-shadow: 0 0 0 4px rgba(73,205,255,.2), 0 0 34px rgba(35,177,245,.38), 0 18px 46px rgba(48,155,210,.24);
+    }
+    main:active { transform: translateY(-2px) scale(.995); }
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(22px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes card-shine {
+      0%, 20% { transform: translateX(-20%) rotate(22deg); opacity: 0; }
+      35% { opacity: 1; }
+      68%, 100% { transform: translateX(440%) rotate(22deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main, main::before { animation: none; transition: none; }
     }
     .brand {
       margin: 0 0 22px;
-      color: #f472e8;
+      color: #37cfff;
       font-size: clamp(1.8rem, 6vw, 3rem);
       font-weight: 900;
       letter-spacing: .08em;
       text-transform: uppercase;
-      text-shadow: 0 0 26px rgba(244, 114, 232, .4);
+      text-shadow: 0 0 26px rgba(55, 207, 255, .4);
     }
     h1 {
       margin: 0;
-      color: #ffd27a;
+      color: #eef9ff;
       font-size: clamp(2rem, 6vw, 3.8rem);
       line-height: 1.15;
-      text-shadow: 0 0 26px rgba(245, 185, 66, .24);
+      text-shadow: 0 0 26px rgba(55, 207, 255, .24);
     }
   </style>
 </head>
 <body>
-  <main>
+  <main role="checkbox" aria-checked="false" aria-label="Select release announcement card" tabindex="0" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this)}">
     <p class="brand">Private Server 3</p>
     <h1><strong>Stay tuned for the new release.</strong></h1>
   </main>
+  <script>
+    function toggleCard(card) {
+      const selected = card.getAttribute('aria-checked') === 'true';
+      card.setAttribute('aria-checked', String(!selected));
+    }
+  </script>
 </body>
 </html>
