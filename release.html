@@ -47,12 +47,31 @@
       animation: card-shine 3.1s ease-in-out infinite;
       pointer-events: none;
     }
-    main:hover, main:focus-visible, main[aria-checked="true"] {
+    main:hover {
       transform: translateY(-5px);
       border-color: #b5f3ff;
       box-shadow: 0 0 0 4px rgba(73,205,255,.2), 0 0 34px rgba(35,177,245,.38), 0 18px 46px rgba(48,155,210,.24);
     }
+    main[aria-checked="true"] {
+      border-color: #b5f3ff;
+      box-shadow: 0 0 0 4px rgba(73,205,255,.2), 0 0 34px rgba(35,177,245,.38), 0 18px 46px rgba(48,155,210,.24);
+    }
+    main:focus-visible { outline: 3px solid #b5f3ff; outline-offset: 6px; }
     main:active { transform: translateY(-2px) scale(.995); }
+    main.selection-motion-on { animation: select-card-on .48s cubic-bezier(.2,.8,.25,1); }
+    main.selection-motion-off { animation: select-card-off .48s cubic-bezier(.2,.8,.25,1); }
+    @keyframes select-card-on {
+      0% { transform: translateY(0) scale(1); }
+      38% { transform: translateY(-14px) scale(1.035); }
+      70% { transform: translateY(2px) scale(.995); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes select-card-off {
+      0% { transform: translateY(0) scale(1); }
+      38% { transform: translateY(-12px) scale(1.025); }
+      70% { transform: translateY(2px) scale(.995); }
+      100% { transform: translateY(0) scale(1); }
+    }
     @keyframes card-arrive {
       from { opacity: 0; transform: translateY(22px) scale(.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -91,7 +110,14 @@
   <script>
     function toggleCard(card) {
       const selected = card.getAttribute('aria-checked') === 'true';
-      card.setAttribute('aria-checked', String(!selected));
+      const nextSelected = !selected;
+      card.setAttribute('aria-checked', String(nextSelected));
+      card.classList.remove('selection-motion-on', 'selection-motion-off');
+      void card.offsetWidth;
+      card.classList.add(nextSelected ? 'selection-motion-on' : 'selection-motion-off');
+      card.addEventListener('animationend', () => {
+        card.classList.remove('selection-motion-on', 'selection-motion-off');
+      }, { once: true });
     }
   </script>
 </body>
