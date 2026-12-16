@@ -233,6 +233,12 @@
   .weapon-art-card .item-name,.weapon-art-card .item-sub{text-align:center;}
   .weapon-frozen-card .item-name{color:#58dfff;text-shadow:0 0 14px rgba(36,196,255,.35);}
   .weapon-dark-wings-card .item-name{color:#ff465f;text-shadow:0 0 14px rgba(255,43,77,.35);}
+  .weapon-eye-card .item-name{color:#ff806c;text-shadow:0 0 14px rgba(255,73,76,.3);}
+  .weapon-void-card .item-name{color:#c5a0ff;text-shadow:0 0 14px rgba(143,91,255,.36);}
+  .weapon-burning-card .item-name{color:#ffb34d;text-shadow:0 0 14px rgba(255,103,24,.36);}
+  .weapon-art-card .item-real-img{mix-blend-mode:screen;filter:drop-shadow(0 0 12px rgba(36,196,255,.16));}
+  .weapon-dark-wings-card .item-real-img{filter:drop-shadow(0 0 12px rgba(255,43,77,.22));}
+  .weapon-art-card:hover .item-img-wrap{filter:brightness(1.12) saturate(1.08);}
 
   /* NÚT MUA */
   .btn-buy-card {
@@ -657,19 +663,19 @@
 const weapons = [
   {
     name: 'Frozen Dragon',
-    type: 'Twin Blades',
-    price: 'Ask for price', featured: true, hot: false,
+    type: 'Knuckles',
+    price: '5$', featured: true, hot: true,
     theme: 'theme-blue', cardClass: 'weapon-art-card weapon-frozen-card',
-    image: 'public/image/mucvukhi/FrozenDragon.png',
-    desc: 'A pair of icy dragon-themed blades.',
+    image: 'public/image/mucvukhi/FrozenDragon-weapon.png',
+    desc: '🍀 <strong>Don’t Miss a Chance!</strong><br>Dominate Underworld Raids with the powerful, buffed Frozen Dragon Knuckles.<br><br><strong>👑 Royal Pass Exclusive:</strong><br>These buffed knuckles are completely free for all Royal Pass holders.<br><br><strong>💎 For Non-Royal Pass Players:</strong><br>Available for just $5 with permanent access.',
     video: ''
   },
   {
     name: 'Dark Wings',
-    type: 'Twin Blades',
-    price: 'Ask for price', featured: true, hot: false,
+    type: 'Tonfas',
+    price: '5$', featured: true, hot: true,
     theme: 'theme-red', cardClass: 'weapon-art-card weapon-dark-wings-card',
-    image: 'public/image/mucvukhi/DarkWings.png',
+    image: 'public/image/mucvukhi/DarkWings-weapon.png',
     desc: 'A crimson pair of wing-inspired blades.',
     video: ''
   },
@@ -677,7 +683,7 @@ const weapons = [
     name: 'Eye Of The Crimson Dawn',
     type: 'Guandao',
     price: '10$', featured: true, hot: true,
-    theme: 'theme-gold',
+    theme: 'theme-gold', cardClass: 'weapon-eye-card',
     image: 'public/image/mucvukhi/Eye Of The Crimson Dawn/Eye Of The Crimson Dawn.webp',
     desc: 'This weapon can make you invulnerable and stun enemies, dealing massive damage in raids.',
     video: 'public/image/mucvukhi/Eye Of The Crimson Dawn/Skill EyeOfTheCrimson Dawn.mp4'
@@ -686,7 +692,7 @@ const weapons = [
     name: 'Void Pearl',
     type: 'Composite Glaive',
     price: '5$', featured: true, hot: true,
-    theme: 'theme-gold',
+    theme: 'theme-gold', cardClass: 'weapon-void-card',
     image: 'public/image/mucvukhi/VoidPearl/Void Pearl.png',
     desc: 'Void Pearl is a mysterious weapon with seemingly limitless power. It can unleash special strikes and improve its owners combat ability.',
     video: 'public/image/mucvukhi/VoidPearl/videovoidpearl.mp4'
@@ -695,7 +701,7 @@ const weapons = [
     name: 'Burning Promises',
     type: 'Katana',
     price: '5$', featured: true, hot: true,
-    theme: 'theme-red',
+    theme: 'theme-red', cardClass: 'weapon-burning-card',
     image: 'public/image/mucvukhi/BurningPromises/BurningPromises.png',
     desc: 'A katana wreathed in eternal flames. It can unleash special strikes and improve its owners combat ability.',
     video: 'public/image/mucvukhi/BurningPromises/AbilityKatana.mp4'
