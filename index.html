@@ -1333,7 +1333,7 @@ function renderWeapons(list) {
 function filterWeapons() {
   const txt = document.getElementById('searchInput').value.toLowerCase();
   const filtered = weapons.filter(w => w.name.toLowerCase().includes(txt) || w.type.toLowerCase().includes(txt));
-  renderWeapons([...filtered].sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price)));
+  renderWeapons(sortWeaponSearchResults(filtered));
 }
 
 function renderArmors(list) {
@@ -1691,11 +1691,24 @@ function getPriceValue(priceStr) {
   return parseFloat(String(priceStr).replace('$','').replace(',','.')) || 0;
 }
 
+function weaponDisplayPriority(weapon) {
+  if (weapon.name === 'Frozen Dragon') return 0;
+  if (weapon.name === 'Dark Wings') return 1;
+  return 2;
+}
+
+function sortWeaponSearchResults(list) {
+  return [...list].sort((a,b) => weaponDisplayPriority(a) - weaponDisplayPriority(b) || getPriceValue(b.price) - getPriceValue(a.price));
+}
+
 function sortWeaponsPriceShuffled(list) {
-  const hot = shuffleArray(list.filter(w => w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
-  const featured = shuffleArray(list.filter(w => w.featured && !w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
-  const rest = shuffleArray(list.filter(w => !w.featured && !w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
-  return [...hot, ...featured, ...rest];
+  const priorityCards = [...list].filter(w => w.name === 'Frozen Dragon' || w.name === 'Dark Wings')
+    .sort((a,b) => weaponDisplayPriority(a) - weaponDisplayPriority(b));
+  const remaining = list.filter(w => w.name !== 'Frozen Dragon' && w.name !== 'Dark Wings');
+  const hot = shuffleArray(remaining.filter(w => w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
+  const featured = shuffleArray(remaining.filter(w => w.featured && !w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
+  const rest = shuffleArray(remaining.filter(w => !w.featured && !w.hot)).sort((a,b) => getPriceValue(b.price) - getPriceValue(a.price));
+  return [...priorityCards, ...hot, ...featured, ...rest];
 }
 
 function toggleMenu(e) {
